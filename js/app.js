@@ -3260,9 +3260,10 @@ ${inp("rate", "Taux de commission (%)", "", "number", 'required min=0 step=0.01 
     if (v) v.textContent = n + (n > 1 ? " logements" : " logement") + (n >= 12 ? " ou plus" : "");
     if (!cs.length) return;
     let maxs = cs.map((c) => +c.dataset.max || 0),
-      fit = maxs.findIndex((m) => m >= n);
-    if (fit < 0) fit = maxs.indexOf(Math.max(...maxs));
-    cs.forEach((c, i) => c.classList.toggle("reco", i == fit));
+      ok = maxs.filter((m) => m >= n),
+      // la plus petite limite qui suffit ; toutes les formules qui ont cette limite sont recommandées
+      best = ok.length ? Math.min(...ok) : Math.max(...maxs);
+    cs.forEach((c, i) => c.classList.toggle("reco", maxs[i] == best));
     if (v && S.lang != "fr") i18n(v);
   },
   lang(v) {
