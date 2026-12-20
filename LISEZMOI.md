@@ -17,7 +17,7 @@ Un client oublie son mot de passe : « Mot de passe oublié ? » sur l'écran de
 Vous voulez lui redonner la main : espace administrateur → le client → « Nouveau code ».
 
 **En local, fichier ouvert sans base** — si vous ouvrez `index.html` après avoir mis
-`url:''` dans `SB`, l'application bascule en mode démonstration, avec des données
+`url: ""` dans `SB` (en haut de `js/app.js`), l'application bascule en mode démonstration, avec des données
 fictives et deux comptes de test :
 
 | Espace | Email | Mot de passe |
@@ -53,7 +53,7 @@ Pour la production, préférez un envoi côté serveur (Resend/Brevo) afin de ne
 Bouton « PDF » sur chaque devis/facture (propriétaire et admin) : un document à l'en-tête Mata Living s'affiche ; « Enregistrer en PDF / Imprimer » ouvre la fenêtre d'impression du navigateur → destination « Enregistrer au format PDF ». Les mentions légales (SIRET, TVA, IBAN) se renseignent dans Admin → Paiements & intégrations. À vérifier avec votre comptable : numérotation, TVA et mentions obligatoires.
 
 ## Mode Supabase (étape 1 : comptes)
-`index.html` est relié à votre projet Supabase (adresse et clé publique en tête du script, constante `SB`). Reliés à la vraie base : formules/prestations/zones sur le site public, demande de compte, connexion (email admin ou identifiant ML-xxxx client), validation par l'admin avec identifiant + code provisoire, changement de mot de passe à la 1re connexion, notifications, liste des propriétaires, profil.
+Le site est relié à votre projet Supabase (adresse et clé publique en tête de `js/app.js`, constante `SB`). Reliés à la vraie base : formules/prestations/zones sur le site public, demande de compte, connexion (email admin ou identifiant ML-xxxx client), validation par l'admin avec identifiant + code provisoire, changement de mot de passe à la 1re connexion, notifications, liste des propriétaires, profil.
 Pas encore reliés (bandeau d'avertissement affiché, rien n'est conservé) : logements, interventions, devis, factures, clés, collaborateurs, tarifs/zones/formules éditables.
 Pour revenir au mode démo local : mettre `url:''` dans `SB`.
 
@@ -115,7 +115,7 @@ Ce qui reste en français, volontairement :
 
 ### Ajouter ou corriger une traduction
 
-Tout est dans deux tableaux au début du script d'`index.html` :
+Tout est dans deux tableaux dans `js/app.js` (partie TRADUCTIONS) :
 
 - `TRX` : les textes traduits en entier. La clé est le texte français **exact**, accents
   et apostrophes typographiques compris.
