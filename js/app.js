@@ -473,7 +473,7 @@ function pub() {
 <div class="sec" id="presta"><span class="eb">Nos prestations</span>
 <h2>Une attention à chaque détail.</h2>
 <div class="cards fam2">${famCards()}</div>
-<p style="margin-top:18px;color:var(--mut);font-size:14px">Chaque abonnement comprend 4 visites régulières par mois et par logement. Le reste se demande à la carte, avec un devis avant toute intervention.</p></div></div>
+<p style="margin-top:18px;color:var(--mut);font-size:14px">Les formules Essentiel, Confort et Prestige comprennent 4 visites régulières par mois et par logement ; la formule Ponctuelle n’en comprend aucune. Le reste se demande à la carte, avec un devis avant toute intervention.</p></div></div>
 <div class="band pin" id="fonc">
 <div class="pinin">
 <div class="wrap"><span class="eb" style="color:#e8d9b8">Fonctionnement</span>
@@ -814,8 +814,8 @@ const TRX = {
     "Sur mesure": "Bespoke",
     "Une demande qui ne rentre dans aucune case ? Parlons-en.":
       "A request that fits none of the boxes? Let’s talk about it.",
-    "Chaque abonnement comprend 4 visites régulières par mois et par logement. Le reste se demande à la carte, avec un devis avant toute intervention.":
-      "Every plan includes 4 regular visits per month and per property. Everything else is requested as you need it, with a quote before any work begins.",
+    "Les formules Essentiel, Confort et Prestige comprennent 4 visites régulières par mois et par logement ; la formule Ponctuelle n’en comprend aucune. Le reste se demande à la carte, avec un devis avant toute intervention.":
+      "The Essentiel, Confort and Prestige plans include 4 regular visits per month and per property; the Ponctuelle plan includes none. Everything else is requested as you need it, with a quote before any work begins.",
     "commission sur nos prestations de présence et de coordination":
       "commission on our presence and coordination services",
     "Voir nos formules": "See our plans",
@@ -1099,8 +1099,8 @@ const TRX = {
     "Sur mesure": "A medida",
     "Une demande qui ne rentre dans aucune case ? Parlons-en.":
       "¿Una petición que no encaja en ninguna casilla? Hablemos.",
-    "Chaque abonnement comprend 4 visites régulières par mois et par logement. Le reste se demande à la carte, avec un devis avant toute intervention.":
-      "Cada plan incluye 4 visitas regulares al mes y por vivienda. El resto se solicita a la carta, con un presupuesto antes de cualquier intervención.",
+    "Les formules Essentiel, Confort et Prestige comprennent 4 visites régulières par mois et par logement ; la formule Ponctuelle n’en comprend aucune. Le reste se demande à la carte, avec un devis avant toute intervention.":
+      "Los planes Essentiel, Confort y Prestige incluyen 4 visitas regulares al mes y por vivienda; el plan Ponctuelle no incluye ninguna. El resto se solicita a la carta, con un presupuesto antes de cualquier intervención.",
     "commission sur nos prestations de présence et de coordination":
       "comisión sobre nuestros servicios de presencia y coordinación",
     "Voir nos formules": "Ver nuestros planes",
@@ -1556,7 +1556,7 @@ Mata Living n’assure pas la gestion locative : le client publie lui-même ses 
 L’accès à l’espace client est soumis à la validation préalable de la demande par Mata Living. Les identifiants sont personnels et confidentiels ; le client est responsable de leur conservation.
 
 4. Abonnements
-Chaque formule donne droit à un nombre défini de logements et à [4] visites régulières incluses par mois et par logement. Les visites non utilisées ne sont pas reportées. L’abonnement est [mensuel, sans engagement / … ] et résiliable [préavis à préciser].
+Chaque formule donne droit à un nombre défini de logements et, selon la formule, à des visites régulières incluses par mois et par logement : [4] pour les formules Essentiel, Confort et Prestige, aucune pour la formule Ponctuelle. Les visites non utilisées ne sont pas reportées. L’abonnement est [mensuel, sans engagement / … ] et résiliable [préavis à préciser].
 
 5. Commandes et devis
 Toute prestation hors forfait fait l’objet d’un devis valable 30 jours. L’acceptation du devis par le client vaut commande et entraîne l’émission d’une facture d’acompte de 30 %.
