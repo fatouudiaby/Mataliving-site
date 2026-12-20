@@ -287,7 +287,7 @@ const A = {
                   " — " +
                   p.max +
                   (p.max > 1 ? " logements" : " logement") +
-                  (p.visits != null
+                  (+p.visits > 0
                     ? " — " + p.visits + " visites régulières par mois et par logement"
                     : "") +
                   " — " +
@@ -484,7 +484,7 @@ function pub() {
 <div class="sec" id="form"><span class="eb">Nos formules</span>
 <h2>Abonnements</h2>
 <div class="pick"><label for="np">Combien de logements ?</label><input id="np" type="range" min="1" max="12" value="1" oninput="A.pick(this.value)"><b id="npv">1 logement</b></div>
-<div class="cards">${D.plans.map((p) => `<div class="card pl" data-max="${p.max}"><span class="tagreco">Recommandé pour vous</span><h3>${p.name}</h3><div class="price">${p.price} €<small style="font-size:13px">/mois</small></div><p>Jusqu’à ${p.max} ${p.max > 1 ? "logements" : "logement"}</p>${p.visits != null ? `<p><b>${p.visits} visite${p.visits > 1 ? "s" : ""} régulière${p.visits > 1 ? "s" : ""}</b> incluse${p.visits > 1 ? "s" : ""} par mois et par logement dans l’abonnement</p>` : ""}${+p.com > 0 ? `<p class="com"><b>+ ${String(p.com).replace(".", ",")} % des loyers perçus</b><br><span>commission sur nos prestations de présence et de coordination</span></p>` : ""}<button class="btn s" style="margin-top:14px;width:100%" onclick="A.authForm(1,'${p.id}')">Choisir cette formule</button></div>`).join("")}</div></div>
+<div class="cards">${D.plans.map((p) => `<div class="card pl" data-max="${p.max}"><span class="tagreco">Recommandé pour vous</span><h3>${p.name}</h3><div class="price">${p.price} €<small style="font-size:13px">/mois</small></div><p>Jusqu’à ${p.max} ${p.max > 1 ? "logements" : "logement"}</p>${+p.visits > 0 ? `<p><b>${p.visits} visite${p.visits > 1 ? "s" : ""} régulière${p.visits > 1 ? "s" : ""}</b> incluse${p.visits > 1 ? "s" : ""} par mois et par logement dans l’abonnement</p>` : ""}${+p.com > 0 ? `<p class="com"><b>+ ${String(p.com).replace(".", ",")} % des loyers perçus</b><br><span>commission sur nos prestations de présence et de coordination</span></p>` : ""}<button class="btn s" style="margin-top:14px;width:100%" onclick="A.authForm(1,'${p.id}')">Choisir cette formule</button></div>`).join("")}</div></div>
 <div class="sec" id="contact"><span class="eb">Contact</span>
 <h2>Parlons de votre logement.</h2>
 <form class="pan" style="max-width:520px" onsubmit="A.ct(event)">${inp("name", "Nom", "", "text", "required")}${inp("email", "Email", "", "email", "required")}${inp("phone", "Téléphone (facultatif)", "", "tel")}<label>Message</label><textarea name="body" rows="4" required minlength="5"></textarea><br><button class="btn">Envoyer</button>
@@ -1497,7 +1497,7 @@ const lineRow = (l) =>
 const isReg = (b) => /^visite r[ée]guli/i.test(G("svc", b.svc).name || "");
 const vUse = (h) => {
   let pl = G("plans", S.me.role == "owner" ? S.me.plan : G("users", h.owner).plan);
-  if (pl.visits == null) return null;
+  if (!(+pl.visits > 0)) return null;
   let m = new Date().toISOString().slice(0, 7);
   return {
     u: D.bk.filter((b) => b.home == h.id && b.st != 5 && String(b.date).startsWith(m) && isReg(b))
@@ -1627,7 +1627,7 @@ const V = {
     return (
       H(r == "staff" ? "Mon planning" : "Tableau de bord") +
       `<div class="stats">${r == "admin" ? `<div class="pan stat"><b>${D.reqs.filter((x) => x.st == "En attente").length}</b><small>Demandes de compte</small></div><div class="pan stat"><b>${(D.chg || []).filter((x) => x.st == "En attente").length}</b><small>Demandes de modification</small></div><div class="pan stat"><b>${(D.delreq || []).filter((x) => x.st == "En attente").length}</b><small>Demandes de suppression</small></div><div class="pan stat"><b>${D.users.filter((u) => u.role == "owner").length}</b><small>Propriétaires</small></div>` : ""}<div class="pan stat"><b>${mine().length}</b><small>Logements</small></div>${
-        r == "owner" && G("plans", S.me.plan).visits != null
+        r == "owner" && +G("plans", S.me.plan).visits > 0
           ? (() => {
               let t = mine().map(vUse),
                 u = t.reduce((a, x) => a + x.u, 0),
@@ -1808,7 +1808,7 @@ ${r == "owner" && b.st < 4 ? cmb("booking", b.id) : ""}${r == "admin" && b.st < 
       pl = G("plans", S.me.plan);
     return (
       H("Demander une prestation") +
-      (S.me.role == "owner" && pl.visits != null
+      (S.me.role == "owner" && +pl.visits > 0
         ? `<p style="color:var(--mut);font-size:13px;margin-top:-8px">Votre abonnement inclut ${pl.visits} visites régulières par mois et par logement.</p>`
         : "") +
       `<form class="pan" style="max-width:560px" onsubmit="A.book(event)">${sel(
@@ -2288,7 +2288,7 @@ Object.assign(A, {
       hv = D.homes.find((x) => x.id == h0);
     if (
       S.me.role == "owner" &&
-      pl.visits != null &&
+      +pl.visits > 0 &&
       hv &&
       /^visite r[ée]guli/i.test(G("svc", s0).name || "")
     ) {
@@ -3260,9 +3260,10 @@ ${inp("rate", "Taux de commission (%)", "", "number", 'required min=0 step=0.01 
     if (v) v.textContent = n + (n > 1 ? " logements" : " logement") + (n >= 12 ? " ou plus" : "");
     if (!cs.length) return;
     let maxs = cs.map((c) => +c.dataset.max || 0),
-      fit = maxs.findIndex((m) => m >= n);
-    if (fit < 0) fit = maxs.indexOf(Math.max(...maxs));
-    cs.forEach((c, i) => c.classList.toggle("reco", i == fit));
+      ok = maxs.filter((m) => m >= n),
+      // la plus petite limite qui suffit ; toutes les formules qui ont cette limite sont recommandées
+      best = ok.length ? Math.min(...ok) : Math.max(...maxs);
+    cs.forEach((c, i) => c.classList.toggle("reco", maxs[i] == best));
     if (v && S.lang != "fr") i18n(v);
   },
   lang(v) {
