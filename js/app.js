@@ -27,6 +27,27 @@ const SBM = !!SB.url,
     ["users", "homes", "bk", "quotes", "inv", "notif", "issues"].forEach((k) => (d[k] = []));
     return d;
   };
+
+// =============================================================================
+// OFFRE : RÉSIDENCES SECONDAIRES NON LOUÉES UNIQUEMENT
+// false = la commission sur loyers et les prestations liées à la location
+// (annonces, prix, photos d'annonce) sont masquées partout sur le site.
+// Rien n'est supprimé : remettre true les fait réapparaître. Si vous le faites,
+// relisez aussi les textes de la page publique et les conditions générales.
+// =============================================================================
+const LOCATION = false;
+const SVC_LOCATION = [
+  "Annonce prête à publier",
+  "Optimisation d’une annonce existante",
+  "Création et optimisation d’annonce",
+  "Proposition d’annonce locative",
+  "Brouillon d’annonce locative",
+  "Conseils tarifaires",
+  "Shooting photo professionnel",
+];
+// Prestations proposées aux clients et aux visiteurs.
+const svcPub = () => D.svc.filter((s) => LOCATION || !SVC_LOCATION.includes(s.name));
+
 const $ = (s) => document.querySelector(s),
   $$ = (s, r) => [...(r || document).querySelectorAll(s)],
   uid = () => Math.random().toString(36).slice(2, 8),
@@ -295,7 +316,8 @@ const A = {
                   " €/mois",
               ]),
               S.plan0,
-            )
+            ) +
+            `<label style="display:flex;gap:8px;align-items:flex-start;margin-top:14px"><input type="checkbox" name="nonloue" required style="width:auto;margin-top:2px"><span>Je confirme que ma résidence secondaire n’est pas mise en location.</span></label>`
           : inp("email", "Email ou identifiant", "", "text", "required") +
             inp("pw", "Mot de passe ou code provisoire", "", "password", "required")
       }<br><button class="btn" style="width:100%">${r ? "Envoyer ma demande" : "Se connecter"}</button></form><p style="font-size:12px;color:var(--mut)">${r ? "Votre demande sera examinée par Mata Living. Après validation, vous recevrez un identifiant unique et un code provisoire." : SBM ? "Connexion avec votre identifiant ML-xxxx (ou votre email) :" : "Démo :"}</p>${r || SBM ? "" : `<div class="row"><button class="btn s l" onclick="A.demo('marie@demo.fr','owner123')">Propriétaire</button><button class="btn s l" onclick="A.demo('admin@mata.fr','admin123')">Admin</button></div>`}<p style="font-size:12px"><a href="#" onclick="A.authForm(${r ? 0 : 1});return false">${r ? "J’ai déjà un compte" : "Pas de compte ? Faire une demande"}</a>${r ? "" : ` · <a href="#" onclick="A.forgot();return false">Mot de passe oublié ?</a>`}</p>`,
@@ -446,15 +468,16 @@ function pub() {
 <div class="nav"><a class="h" href="#pres">Présentation</a><a class="h" href="#conf">Garanties</a><a class="h" href="#presta">Prestations</a><a class="h" href="#fonc">Fonctionnement</a><a class="h" href="#form">Formules</a><a class="h" href="#contact">Contact</a>${langSel()}<button class="btn s l" onclick="A.authForm(0)">Connexion</button><button class="btn s cta" onclick="A.authForm(1)">Demander un compte</button></div></div></div>
 <div class="wrap">
 <div class="hero">
-<div><span class="eb">Gestion de présence & suivi de résidences</span>
+<div><span class="eb">Gestion de résidences secondaires</span>
 <h1>Votre patrimoine, <i>notre présence.</i></h1>
-<p style="color:var(--mut)">Visites, entretien, clés, rapports photos : nous veillons sur vos logements comme sur les nôtres.</p>
+<p style="color:var(--mut)">Visites, entretien, clés, rapports photos : nous veillons sur votre résidence secondaire en votre absence.</p>
 <div class="row"><button class="btn" onclick="A.authForm(1)">Commencer</button>${SBM ? `<a class="btn l" href="#form">Voir nos formules</a>` : `<button class="btn l" onclick="A.authForm(0)">Accéder à la démo</button>`}</div>
 <div class="hint"><i></i>Faites défiler</div></div>
 <div class="vis"><img src="assets/logo-clair.png" alt="Mata Living"></div></div>
 <div class="sec" id="pres"><span class="eb">Présentation</span>
 <h2>Une conciergerie de présence, élégante et rigoureuse.</h2>
-<p style="max-width:700px;color:var(--mut)">Mata Living assure une présence concrète dans vos résidences. <b>Vous publiez vous-même vos annonces et encaissez directement vos loyers</b> : nous ne gérons ni réservations locatives ni encaissements de loyers.</p></div>
+<p style="max-width:700px;color:var(--mut)">Mata Living veille sur les résidences secondaires de propriétaires qui ne les louent pas. Un abonnement mensuel fixe, des visites régulières selon la formule, et des prestations à la carte quand vous en avez besoin.</p>
+<p style="max-width:700px;color:var(--mut)">Vous louez votre logement ? Ce site ne s’adresse pas aux logements loués : leur gestion passe directement par Airbnb.</p></div>
 <div class="sec" id="conf"><span class="eb">Ce qui vous est garanti</span><h2>Confier ses clés, sans y penser.</h2><div class="cards fam2">
 <div class="card fam">
 <h3>Une présence tracée</h3>
@@ -483,9 +506,12 @@ function pub() {
 <div class="wrap">
 <div class="sec" id="form"><span class="eb">Nos formules</span>
 <h2>Abonnements</h2>
+<p style="max-width:700px;color:var(--mut)">Un prix fixe par mois. Réservé aux résidences secondaires non louées.</p>
 <div class="pick"><label for="np">Combien de logements ?</label><input id="np" type="range" min="1" max="12" value="1" oninput="A.pick(this.value)"><b id="npv">1 logement</b></div>
-<div class="cards">${D.plans.map((p) => `<div class="card pl" data-max="${p.max}"><span class="tagreco">Recommandé pour vous</span><h3>${p.name}</h3><div class="price">${p.price} €<small style="font-size:13px">/mois</small></div><p>Jusqu’à ${p.max} ${p.max > 1 ? "logements" : "logement"}</p>${+p.visits > 0 ? `<p><b>${p.visits} visite${p.visits > 1 ? "s" : ""} régulière${p.visits > 1 ? "s" : ""}</b> incluse${p.visits > 1 ? "s" : ""} par mois et par logement dans l’abonnement</p>` : ""}${+p.com > 0 ? `<p class="com"><b>+ ${String(p.com).replace(".", ",")} % des loyers perçus</b><br><span>commission sur nos prestations de présence et de coordination</span></p>` : ""}<button class="btn s" style="margin-top:14px;width:100%" onclick="A.authForm(1,'${p.id}')">Choisir cette formule</button></div>`).join("")}</div></div>
-<div class="sec" id="contact"><span class="eb">Contact</span>
+<div class="cards">${D.plans.map((p) => `<div class="card pl" data-max="${p.max}"><span class="tagreco">Recommandé pour vous</span><h3>${p.name}</h3><div class="price">${p.price} €<small style="font-size:13px">/mois</small></div><p>Jusqu’à ${p.max} ${p.max > 1 ? "logements" : "logement"}</p>${+p.visits > 0 ? `<p><b>${p.visits} visite${p.visits > 1 ? "s" : ""} régulière${p.visits > 1 ? "s" : ""}</b> incluse${p.visits > 1 ? "s" : ""} par mois et par logement dans l’abonnement</p>` : ""}${LOCATION && +p.com > 0 ? `<p class="com"><b>+ ${String(p.com).replace(".", ",")} % des loyers perçus</b><br><span>commission sur nos prestations de présence et de coordination</span></p>` : ""}<button class="btn s" style="margin-top:14px;width:100%" onclick="A.authForm(1,'${p.id}')">Choisir cette formule</button></div>`).join("")}</div></div>
+${
+    /* TODO Fatou : section « Qui suis-je » à ajouter ici (texte et photo à fournir). */ ""
+  }<div class="sec" id="contact"><span class="eb">Contact</span>
 <h2>Parlons de votre logement.</h2>
 <form class="pan" style="max-width:520px" onsubmit="A.ct(event)">${inp("name", "Nom", "", "text", "required")}${inp("email", "Email", "", "email", "required")}${inp("phone", "Téléphone (facultatif)", "", "tel")}<label>Message</label><textarea name="body" rows="4" required minlength="5"></textarea><br><button class="btn">Envoyer</button>
 <p style="font-size:11px;color:var(--mut);margin:10px 0 0">Vos données servent uniquement à répondre à votre demande. <a href="#" onclick="A.lg('privacy');return false">Politique de confidentialité</a>.</p></form></div>
@@ -570,6 +596,20 @@ const LANGS = [
   LOC = { fr: "fr-FR", en: "en-GB", es: "es-ES" };
 const TRX = {
   en: {
+    "Gestion de résidences secondaires":
+      "Second-home care",
+    "Visites, entretien, clés, rapports photos : nous veillons sur votre résidence secondaire en votre absence.":
+      "Visits, upkeep, keys, photo reports: we look after your second home while you are away.",
+    "Mata Living veille sur les résidences secondaires de propriétaires qui ne les louent pas. Un abonnement mensuel fixe, des visites régulières selon la formule, et des prestations à la carte quand vous en avez besoin.":
+      "Mata Living looks after second homes for owners who do not rent them out. A fixed monthly subscription, regular visits depending on the plan, and additional services whenever you need them.",
+    "Vous louez votre logement ? Ce site ne s’adresse pas aux logements loués : leur gestion passe directement par Airbnb.":
+      "Do you rent out your property? This site is not for rented properties: they are managed directly through Airbnb.",
+    "Un prix fixe par mois. Réservé aux résidences secondaires non louées.":
+      "One fixed price per month. For second homes that are not rented out.",
+    "Je confirme que ma résidence secondaire n’est pas mise en location.":
+      "I confirm that my second home is not rented out.",
+    "Un logement propre, entretenu et prêt à vivre à chacune de vos arrivées.":
+      "A clean, well-kept home, ready to live in every time you arrive.",
     Présentation: "Overview",
     Prestations: "Services",
     Fonctionnement: "How it works",
@@ -578,26 +618,17 @@ const TRX = {
     Connexion: "Log in",
     "Demander un compte": "Request an account",
     "Présence & résidences": "Presence & residences",
-    "Gestion de présence & suivi de résidences": "Residence presence & monitoring",
     "Votre patrimoine,": "Your property,",
     "notre présence.": "our presence.",
-    "Visites, entretien, clés, rapports photos : nous veillons sur vos logements comme sur les nôtres.":
-      "Visits, upkeep, keys, photo reports: we look after your properties as if they were our own.",
     "Accéder à la démo": "See the demo",
     Commencer: "Get started",
     "Nos prestations": "Our services",
     "Nos formules": "Our plans",
     "Prestations & tarifs": "Services & rates",
-    "Mata Living assure une présence concrète dans vos résidences.":
-      "Mata Living provides a real, physical presence in your properties.",
     "Une conciergerie de présence, élégante et rigoureuse.":
       "A presence service, elegant and rigorous.",
     "Une attention à chaque détail.": "Attention to every detail.",
     "Un suivi transparent.": "Transparent reporting.",
-    "Vous publiez vous-même vos annonces et encaissez directement vos loyers":
-      "You publish your own listings and collect your rent directly",
-    ": nous ne gérons ni réservations locatives ni encaissements de loyers.":
-      "— we do not handle rental bookings or rent collection.",
     "1. Créez votre compte et vos logements": "1. Create your account and your properties",
     "2. Demandez une prestation et un créneau": "2. Request a service and a time slot",
     "3. Mata Living confirme manuellement": "3. Mata Living confirms manually",
@@ -844,8 +875,6 @@ const TRX = {
       "We prepare everything — photos, wording, suggested price — and hand it to you as a draft. You publish your own listing, and you stay in control of your property.",
     "Des passages réguliers, un œil sur tout ce qui peut se dégrader en votre absence, et un rapport photo après chaque passage.":
       "Regular visits, an eye on everything that can deteriorate while you are away, and a photo report after each one.",
-    "Un logement propre, entretenu et prêt à vivre, que ce soit pour vous ou pour vos locataires.":
-      "A clean, well-kept home, ready to live in, whether for you or for your tenants.",
     "Combien de logements ?": "How many properties?",
     "Recommandé pour vous": "Recommended for you",
     "Faites défiler": "Scroll down",
@@ -854,6 +883,20 @@ const TRX = {
       "We look after your properties as if they were our own.",
   },
   es: {
+    "Gestion de résidences secondaires":
+      "Gestión de segundas residencias",
+    "Visites, entretien, clés, rapports photos : nous veillons sur votre résidence secondaire en votre absence.":
+      "Visitas, mantenimiento, llaves, informes con fotos: cuidamos de su segunda residencia en su ausencia.",
+    "Mata Living veille sur les résidences secondaires de propriétaires qui ne les louent pas. Un abonnement mensuel fixe, des visites régulières selon la formule, et des prestations à la carte quand vous en avez besoin.":
+      "Mata Living cuida de las segundas residencias de propietarios que no las alquilan. Una suscripción mensual fija, visitas regulares según el plan y servicios a la carta cuando los necesite.",
+    "Vous louez votre logement ? Ce site ne s’adresse pas aux logements loués : leur gestion passe directement par Airbnb.":
+      "¿Alquila su vivienda? Este sitio no está destinado a viviendas alquiladas: su gestión pasa directamente por Airbnb.",
+    "Un prix fixe par mois. Réservé aux résidences secondaires non louées.":
+      "Un precio fijo al mes. Reservado a segundas residencias no alquiladas.",
+    "Je confirme que ma résidence secondaire n’est pas mise en location.":
+      "Confirmo que mi segunda residencia no se alquila.",
+    "Un logement propre, entretenu et prêt à vivre à chacune de vos arrivées.":
+      "Una vivienda limpia, cuidada y lista para habitar en cada una de sus llegadas.",
     Présentation: "Presentación",
     Prestations: "Servicios",
     Fonctionnement: "Cómo funciona",
@@ -862,27 +905,17 @@ const TRX = {
     Connexion: "Iniciar sesión",
     "Demander un compte": "Solicitar una cuenta",
     "Présence & résidences": "Presencia y residencias",
-    "Gestion de présence & suivi de résidences":
-      "Gestión de presencia y supervisión de residencias",
     "Votre patrimoine,": "Su patrimonio,",
     "notre présence.": "nuestra presencia.",
-    "Visites, entretien, clés, rapports photos : nous veillons sur vos logements comme sur les nôtres.":
-      "Visitas, mantenimiento, llaves, informes con fotos: cuidamos de sus viviendas como de las nuestras.",
     "Accéder à la démo": "Ver la demostración",
     Commencer: "Empezar",
     "Nos prestations": "Nuestros servicios",
     "Nos formules": "Nuestros planes",
     "Prestations & tarifs": "Servicios y tarifas",
-    "Mata Living assure une présence concrète dans vos résidences.":
-      "Mata Living garantiza una presencia real en sus residencias.",
     "Une conciergerie de présence, élégante et rigoureuse.":
       "Un servicio de conserjería, elegante y riguroso.",
     "Une attention à chaque détail.": "Atención a cada detalle.",
     "Un suivi transparent.": "Un seguimiento transparente.",
-    "Vous publiez vous-même vos annonces et encaissez directement vos loyers":
-      "Usted publica sus propios anuncios y cobra directamente sus alquileres",
-    ": nous ne gérons ni réservations locatives ni encaissements de loyers.":
-      "— no gestionamos reservas de alquiler ni el cobro de rentas.",
     "1. Créez votre compte et vos logements": "1. Cree su cuenta y sus viviendas",
     "2. Demandez une prestation et un créneau": "2. Solicite un servicio y una franja horaria",
     "3. Mata Living confirme manuellement": "3. Mata Living confirma manualmente",
@@ -1129,8 +1162,6 @@ const TRX = {
       "Lo preparamos todo — fotos, texto, precio recomendado — y se lo entregamos como borrador. Usted publica su propio anuncio y sigue siendo dueño de su vivienda.",
     "Des passages réguliers, un œil sur tout ce qui peut se dégrader en votre absence, et un rapport photo après chaque passage.":
       "Visitas regulares, un ojo puesto en todo lo que puede deteriorarse en su ausencia y un informe con fotos tras cada paso.",
-    "Un logement propre, entretenu et prêt à vivre, que ce soit pour vous ou pour vos locataires.":
-      "Una vivienda limpia, cuidada y lista para habitar, ya sea para usted o para sus inquilinos.",
     "Combien de logements ?": "¿Cuántas viviendas?",
     "Recommandé pour vous": "Recomendado para usted",
     "Faites défiler": "Desplácese",
@@ -1425,7 +1456,7 @@ const FAM = [
   [
     "entretenir",
     "Entretenir et préparer",
-    "Un logement propre, entretenu et prêt à vivre, que ce soit pour vous ou pour vos locataires.",
+    "Un logement propre, entretenu et prêt à vivre à chacune de vos arrivées.",
     [
       "Ménage et remise en état",
       "Préparation avant arrivée",
@@ -1460,11 +1491,11 @@ const FAM = [
 function famCards() {
   let used = new Set(),
     out = FAM.map(([ph, t, d, names]) => {
-      let items = names.filter((n) => D.svc.some((s) => s.name == n));
+      let items = names.filter((n) => svcPub().some((s) => s.name == n));
       items.forEach((n) => used.add(n));
       return items.length ? [ph, t, d, items] : null;
     }).filter(Boolean);
-  let reste = D.svc.filter((s) => !used.has(s.name)).map((s) => s.name);
+  let reste = svcPub().filter((s) => !used.has(s.name)).map((s) => s.name);
   if (reste.length)
     out.push(["", "Sur mesure", "Une demande qui ne rentre dans aucune case ? Parlons-en.", reste]);
   return out
@@ -1526,10 +1557,11 @@ const LG = {
   mentions: {
     t: "Mentions légales",
     d: `Éditeur du site
-[DÉNOMINATION SOCIALE] — [forme juridique : SASU, EI, micro-entreprise…]
-Siège social : [adresse complète]
-[Capital social : … €] — SIREN/SIRET : [numéro]
-RCS : [ville et numéro] — TVA intracommunautaire : [numéro, ou « non applicable, art. 293 B du CGI »]
+Mata Living, nom commercial de [prénom et nom], entrepreneur individuel (EI)
+Adresse professionnelle : [adresse complète]
+SIRET : [à compléter dès réception du numéro d’immatriculation]
+[Registre d’immatriculation et numéro, le cas échéant]
+TVA non applicable, art. 293 B du CGI
 Téléphone : [numéro] — Email : contact@mataliving.fr
 Directrice de la publication : [prénom et nom]
 
@@ -1546,23 +1578,26 @@ Pour toute question ou réclamation concernant ce site : contact@mataliving.fr`,
   cgv: {
     t: "Conditions générales",
     d: `1. Objet
-Les présentes conditions régissent les prestations de gestion de présence et de suivi de résidences fournies par [DÉNOMINATION SOCIALE] (« Mata Living ») à ses clients propriétaires.
+Les présentes conditions régissent les prestations de suivi et d’entretien de résidences secondaires fournies par [prénom et nom], entrepreneur individuel (« Mata Living »), à ses clients propriétaires.
+Elles s’adressent exclusivement aux propriétaires de résidences secondaires qui ne sont pas mises en location, même de courte durée.
 
 2. Prestations
 Mata Living réalise des visites, vérifications, entretiens courants, gestion de clés, réceptions de prestataires, rapports de visite et prestations connexes, selon la formule souscrite et les demandes validées.
-Mata Living n’assure pas la gestion locative : le client publie lui-même ses annonces et encaisse directement ses loyers. Mata Living n’intervient ni dans les réservations locatives ni dans l’encaissement des loyers.
+Mata Living n’assure aucune gestion locative au titre des présentes : ni annonces, ni réservations, ni accueil de locataires, ni encaissement de loyers.
+Le client déclare que les logements inscrits ne sont pas loués. S’il décide d’en mettre un en location, il en informe Mata Living au préalable ; l’abonnement ne couvre plus ce logement à compter de sa mise en location.
 
 3. Compte client
 L’accès à l’espace client est soumis à la validation préalable de la demande par Mata Living. Les identifiants sont personnels et confidentiels ; le client est responsable de leur conservation.
 
 4. Abonnements
+L’abonnement est un prix mensuel fixe, indépendant de tout revenu tiré du logement. Aucune commission sur loyers n’est perçue.
 Chaque formule donne droit à un nombre défini de logements et, selon la formule, à des visites régulières incluses par mois et par logement : [4] pour les formules Essentiel, Confort et Prestige, aucune pour la formule Ponctuelle. Les visites non utilisées ne sont pas reportées. L’abonnement est [mensuel, sans engagement / … ] et résiliable [préavis à préciser].
 
 5. Commandes et devis
 Toute prestation hors forfait fait l’objet d’un devis valable 30 jours. L’acceptation du devis par le client vaut commande et entraîne l’émission d’une facture d’acompte de 30 %.
 
 6. Prix et paiement
-Les prix sont indiqués en euros [HT / TTC]. Des frais de déplacement peuvent s’appliquer selon la zone d’intervention. Le solde est exigible [à préciser : à réception de facture, sous 30 jours…].
+Les prix sont indiqués en euros. TVA non applicable, art. 293 B du CGI. Des frais de déplacement peuvent s’appliquer selon la zone d’intervention. Le solde est exigible [à préciser : à réception de facture, sous 30 jours…].
 Tout retard de paiement entraîne des pénalités au taux de [taux] et une indemnité forfaitaire de recouvrement de 40 € (art. L441-10 du Code de commerce).
 
 7. Annulation et report
@@ -1818,7 +1853,7 @@ ${r == "owner" && b.st < 4 ? cmb("booking", b.id) : ""}${r == "admin" && b.st < 
       )}${sel(
         "svc",
         "Prestation",
-        D.svc.map((s) => [s.id, s.name + " — " + eur(s.price)]),
+        svcPub().map((s) => [s.id, s.name + " — " + eur(s.price)]),
       )}${inp("date", "Date", "", "date", "required min=" + new Date().toISOString().slice(0, 10))}${sel(
         "slot",
         "Créneau",
@@ -1835,7 +1870,7 @@ ${r == "owner" && b.st < 4 ? cmb("booking", b.id) : ""}${r == "admin" && b.st < 
       H(
         "Devis & factures",
         ad
-          ? `<button class="btn" onclick="A.nq()">+ Nouveau devis</button><button class="btn l" onclick="A.ni()">+ Nouvelle facture</button><button class="btn l" onclick="A.com()">Facturer une commission</button><button class="btn l" onclick="A.coo()">Facturer une coordination</button>`
+          ? `<button class="btn" onclick="A.nq()">+ Nouveau devis</button><button class="btn l" onclick="A.ni()">+ Nouvelle facture</button>${LOCATION ? `<button class="btn l" onclick="A.com()">Facturer une commission</button>` : ""}<button class="btn l" onclick="A.coo()">Facturer une coordination</button>`
           : "",
       ) +
       `<div class="pan"><h3>Devis (valables 30 jours)</h3>${tbl(
@@ -2153,16 +2188,20 @@ ${
           "Limite logements",
           "Prix/mois (€)",
           "Visites régulières incluses / mois / logement",
-          "Commission sur loyers (%)",
+          ...(LOCATION ? ["Commission sur loyers (%)"] : []),
         ],
         D.plans.map((s) => [
           `<input value="${E(s.name)}" onchange="A.set('plans','${s.id}','name',this.value)">`,
           `<input type="number" style="width:90px" value="${s.max}" onchange="A.set('plans','${s.id}','max',+this.value)">`,
           `<input type="number" style="width:90px" value="${s.price}" onchange="A.set('plans','${s.id}','price',+this.value)">`,
           `<input type="number" min="0" style="width:90px" value="${s.visits ?? 1}" onchange="A.set('plans','${s.id}','visits',+this.value)">`,
-          `<input type="number" min="0" max="100" step="0.01" style="width:90px" value="${+s.com || 0}" onchange="A.set('plans','${s.id}','com',+this.value)">`,
+          ...(LOCATION
+            ? [
+                `<input type="number" min="0" max="100" step="0.01" style="width:90px" value="${+s.com || 0}" onchange="A.set('plans','${s.id}','com',+this.value)">`,
+              ]
+            : []),
         ]),
-      )}</div><p style="font-size:13px;color:var(--mut);max-width:620px">La commission s’ajoute à l’abonnement. Elle se facture depuis « Devis & factures », bouton « Facturer une commission » : vous saisissez les loyers que le client vous déclare pour le mois, et la facture est créée. Mettez 0 pour ne pas en afficher sur le site.</p>`
+      )}</div>${LOCATION ? `<p style="font-size:13px;color:var(--mut);max-width:620px">La commission s’ajoute à l’abonnement. Elle se facture depuis « Devis & factures », bouton « Facturer une commission » : vous saisissez les loyers que le client vous déclare pour le mois, et la facture est créée. Mettez 0 pour ne pas en afficher sur le site.</p>` : ""}`
     );
   },
   staff() {
