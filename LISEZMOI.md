@@ -125,7 +125,18 @@ Tout est dans deux tableaux dans `js/app.js` (partie TRADUCTIONS) :
 Un texte français absent des deux tableaux s'affiche simplement en français : rien ne
 casse. Les montants et les dates suivent automatiquement la langue choisie.
 
+## Offre : résidences secondaires non louées (décembre 2026)
+
+Le site est réservé aux propriétaires d'une résidence secondaire **non louée**, avec un
+abonnement mensuel fixe. En haut de `js/app.js`, le réglage `LOCATION = false` masque la
+commission sur loyers et les prestations liées à la location (annonces, conseils
+tarifaires, shooting photo), sur le site public et dans l'espace client. Rien n'est
+supprimé en base : ces prestations restent visibles dans l'espace administrateur.
+
 ## Commission sur les loyers
+
+> **Fonction masquée** depuis décembre 2026 (voir ci-dessus). La suite ne s'applique que
+> si `LOCATION` repasse à `true`.
 
 La commission **s'ajoute** à l'abonnement. Elle se règle par formule, dans
 l'espace administrateur → **Abonnements** → colonne « Commission sur loyers (%) ».
