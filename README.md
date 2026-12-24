@@ -21,7 +21,7 @@ Avant de proposer une modification : `npm run lint` et `npm run build`.
 | Un texte légal | `src/content/legal/*.txt` |
 | Les formules et prestations affichées | `src/data/catalog.ts` |
 | Une photo | `public/images/` (garder le même nom, voir [docs/photos.md](docs/photos.md)) |
-| Les couleurs | le début de `src/styles/site.css` |
+| Les couleurs | le début de `src/styles/globals.css` (jetons Tailwind) |
 
 Une clé oubliée dans une langue fait échouer le build : le site en ligne n'est pas touché.
 

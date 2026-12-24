@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
+import { SimplePage } from "@/components/simple-page";
 import { getLegalText, isLegalDoc, legalDocs } from "@/data/legal";
 import { getDictionary } from "@/i18n";
 import { isLocale } from "@/i18n/config";
@@ -26,19 +25,16 @@ export default async function LegalPage({ params }: Props) {
   if (!isLocale(lang) || !isLegalDoc(doc)) notFound();
   const t = getDictionary(lang);
   return (
-    <>
-      <Header locale={lang} t={t} />
-      <main className="wrap page" id="contenu">
-        <h1>{t.legal[doc]}</h1>
-        {t.legal.note && <p className="pan legal-note">{t.legal.note}</p>}
-        <div className="pan legal" lang="fr">
-          {getLegalText(doc)}
-        </div>
-        <p>
-          <Link href={`/${lang}`}>← {t.legal.back}</Link>
-        </p>
-      </main>
-      <Footer locale={lang} t={t} />
-    </>
+    <SimplePage locale={lang} t={t} title={t.legal[doc]}>
+      {t.legal.note && <p className="bg-mist p-5 text-sm">{t.legal.note}</p>}
+      <div className="leading-relaxed whitespace-pre-line" lang="fr">
+        {getLegalText(doc)}
+      </div>
+      <p>
+        <Link className="underline" href={`/${lang}`}>
+          {t.legal.back}
+        </Link>
+      </p>
+    </SimplePage>
   );
 }

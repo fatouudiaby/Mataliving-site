@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import type { FormState } from "@/app/actions";
 import type { Dictionary } from "@/i18n";
 
@@ -11,40 +11,58 @@ export function fieldState(state: FormState, t: Dictionary["form"], name: string
   };
 }
 
-type Common = { label: string; name: string; error?: string };
-type Props =
-  | (Common & { multiline?: false } & InputHTMLAttributes<HTMLInputElement>)
-  | (Common & { multiline: true } & TextareaHTMLAttributes<HTMLTextAreaElement>);
+export const labelClass = "mb-1.5 block text-sm font-semibold";
+export const controlClass =
+  "block min-h-11 w-full rounded-sm border border-muted/60 bg-white px-3 py-2.5 aria-invalid:border-danger";
 
-export function Field({ label, error, ...props }: Props) {
-  const id = `champ-${props.name}`;
-  const aria = {
-    id,
-    "aria-invalid": error ? true : undefined,
-    "aria-describedby": error ? `${id}-erreur` : undefined,
-  };
-  let control;
-  if (props.multiline) {
-    const { multiline: _, ...rest } = props;
-    void _;
-    control = <textarea {...rest} {...aria} />;
-  } else {
-    const { multiline: _, ...rest } = props;
-    void _;
-    control = <input {...rest} {...aria} />;
-  }
+type Common = { label: string; name: string; error?: string };
+
+/** Attributs qui relient le champ à son message d'erreur. */
+const link = (name: string, error?: string) => ({
+  id: `champ-${name}`,
+  "aria-invalid": error ? true : undefined,
+  "aria-describedby": error ? `champ-${name}-erreur` : undefined,
+});
+
+export function TextField({ label, error, ...props }: Common & ComponentProps<"input">) {
   return (
     <div>
-      <label htmlFor={id}>{label}</label>
-      {control}
-      <FieldError id={`${id}-erreur`} text={error} />
+      <label className={labelClass} htmlFor={`champ-${props.name}`}>
+        {label}
+      </label>
+      <input className={controlClass} {...props} {...link(props.name, error)} />
+      <FieldError name={props.name} text={error} />
     </div>
   );
 }
 
-export const FieldError = ({ id, text }: { id: string; text?: string }) =>
+export function TextArea({ label, error, ...props }: Common & ComponentProps<"textarea">) {
+  return (
+    <div>
+      <label className={labelClass} htmlFor={`champ-${props.name}`}>
+        {label}
+      </label>
+      <textarea className={controlClass} {...props} {...link(props.name, error)} />
+      <FieldError name={props.name} text={error} />
+    </div>
+  );
+}
+
+export const FieldError = ({ name, text }: { name: string; text?: string }) =>
   text ? (
-    <p className="err" id={id}>
+    <p className="mt-1.5 text-sm text-danger" id={`champ-${name}-erreur`}>
       {text}
     </p>
   ) : null;
+
+export const FormError = ({ text }: { text: string }) => (
+  <p className="text-sm text-danger" role="alert">
+    {text}
+  </p>
+);
+
+export const FormDone = ({ text }: { text: string }) => (
+  <p className="border-l-2 border-olive-700 bg-mist p-5" role="status">
+    {text}
+  </p>
+);

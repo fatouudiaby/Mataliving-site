@@ -3,11 +3,9 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "@/i18n";
 import { isLocale, locales } from "@/i18n/config";
 import { siteUrl } from "../site";
-import "@/styles/fonts.css";
-import "@/styles/site.css";
-import "@/styles/additions.css";
+import "@/styles/globals.css";
 
-export const viewport: Viewport = { themeColor: "#46503f" };
+export const viewport: Viewport = { themeColor: "#343c32" };
 
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
 

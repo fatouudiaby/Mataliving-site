@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
+import { SimplePage } from "@/components/simple-page";
 import { getDictionary } from "@/i18n";
 import { isLocale } from "@/i18n/config";
 
@@ -20,16 +19,13 @@ export default async function LoginPage({ params }: Props) {
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
   return (
-    <>
-      <Header locale={lang} t={t} />
-      <main className="wrap page" id="contenu">
-        <h1>{t.login.title}</h1>
-        <p className="pan form">{t.login.soon}</p>
-        <p>
-          <Link href={`/${lang}/demande-de-compte`}>{t.login.noAccount}</Link>
-        </p>
-      </main>
-      <Footer locale={lang} t={t} />
-    </>
+    <SimplePage locale={lang} t={t} title={t.login.title}>
+      <p>{t.login.soon}</p>
+      <p>
+        <Link className="underline" href={`/${lang}/demande-de-compte`}>
+          {t.login.noAccount}
+        </Link>
+      </p>
+    </SimplePage>
   );
 }

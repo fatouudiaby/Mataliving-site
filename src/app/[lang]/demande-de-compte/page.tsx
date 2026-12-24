@@ -3,8 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AccountForm } from "@/components/account-form";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
+import { SimplePage } from "@/components/simple-page";
 import { getPlans } from "@/data/catalog";
 import { getDictionary } from "@/i18n";
 import { isLocale } from "@/i18n/config";
@@ -27,23 +26,20 @@ export default async function AccountRequestPage({ params }: Props) {
   const t = getDictionary(lang);
   const plans = await getPlans();
   return (
-    <>
-      <Header locale={lang} t={t} />
-      <main className="wrap page" id="contenu">
-        <h1>{t.account.title}</h1>
-        <p className="muted narrow">{t.account.lead}</p>
-        <Suspense>
-          <AccountForm
-            locale={lang}
-            plans={plans}
-            t={{ form: t.form, account: t.account, demo: t.demo, legal: t.legal, plans: t.plans }}
-          />
-        </Suspense>
-        <p>
-          <Link href={`/${lang}/connexion`}>{t.account.hasAccount}</Link>
-        </p>
-      </main>
-      <Footer locale={lang} t={t} />
-    </>
+    <SimplePage locale={lang} t={t} title={t.account.title}>
+      <p className="text-muted">{t.account.lead}</p>
+      <Suspense>
+        <AccountForm
+          locale={lang}
+          plans={plans}
+          t={{ form: t.form, account: t.account, demo: t.demo, legal: t.legal, plans: t.plans }}
+        />
+      </Suspense>
+      <p>
+        <Link className="underline" href={`/${lang}/connexion`}>
+          {t.account.hasAccount}
+        </Link>
+      </p>
+    </SimplePage>
   );
 }

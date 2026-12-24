@@ -20,8 +20,8 @@ export function SiteNav({ menuLabel, links, children }: Props) {
     let frame = 0;
     const update = () => {
       frame = 0;
-      document.querySelector(".top")?.classList.toggle("cond", scrollY > 60);
-      const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+      const atEnd =
+        scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
       const line = innerHeight * 0.42;
       const seen = links.filter(({ id }) => {
         const section = document.getElementById(id);
@@ -50,7 +50,7 @@ export function SiteNav({ menuLabel, links, children }: Props) {
       button.current?.focus();
     };
     const onPointer = (e: PointerEvent) => {
-      if (!(e.target as Element).closest(".top")) setOpen(false);
+      if (!(e.target as Element).closest("header")) setOpen(false);
     };
     addEventListener("keydown", onKey);
     addEventListener("pointerdown", onPointer);
@@ -65,32 +65,53 @@ export function SiteNav({ menuLabel, links, children }: Props) {
       <button
         ref={button}
         type="button"
-        className="burger"
+        className="-mr-3 flex h-11 items-center gap-2.5 px-3 text-sm font-semibold nav:hidden"
         aria-expanded={open}
         aria-controls="menu"
         onClick={() => setOpen(!open)}
       >
-        <i aria-hidden="true" />
+        <svg
+          viewBox="0 0 18 12"
+          className="w-4.5"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 3h18"
+            className={`origin-center transition-transform duration-200 [transform-box:fill-box] ${open ? "translate-y-[3px] rotate-45" : ""}`}
+          />
+          <path
+            d="M0 9h18"
+            className={`origin-center transition-transform duration-200 [transform-box:fill-box] ${open ? "-translate-y-[3px] -rotate-45" : ""}`}
+          />
+        </svg>
         {menuLabel}
       </button>
       <nav
         id="menu"
-        className={open ? "nav open" : "nav"}
+        className={`${open ? "block" : "hidden -translate-y-2 opacity-0"} transition-[opacity,translate,display] transition-discrete duration-200 ease-out starting:-translate-y-2 starting:opacity-0 nav:translate-y-0 nav:opacity-100 nav:transition-none absolute inset-x-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto bg-olive-800 px-5 pb-8 sm:px-8 nav:static nav:flex nav:items-center nav:flex-1 nav:justify-between nav:overflow-visible nav:p-0 nav:pl-10`}
         aria-label={menuLabel}
         onClick={(e) => {
           if ((e.target as Element).closest("a")) setOpen(false);
         }}
       >
-        <ul>
+        <ul className="nav:flex nav:gap-7">
           {links.map(({ id, href, label }) => (
             <li key={id}>
-              <Link href={href} aria-current={id === current ? "location" : undefined}>
+              <Link
+                href={href}
+                aria-current={id === current ? "location" : undefined}
+                className="block border-b border-olive-700 py-3 font-serif text-3xl decoration-brass decoration-2 underline-offset-8 hover:underline aria-[current]:underline nav:border-0 nav:font-sans nav:text-sm nav:whitespace-nowrap"
+              >
                 {label}
               </Link>
             </li>
           ))}
         </ul>
-        <div className="nav-tools">{children}</div>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 nav:mt-0 nav:flex-nowrap">
+          {children}
+        </div>
       </nav>
     </>
   );

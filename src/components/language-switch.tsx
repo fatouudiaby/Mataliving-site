@@ -9,7 +9,7 @@ export function LanguageSwitch({ locale, label }: { locale: Locale; label: strin
   const router = useRouter();
   return (
     <select
-      className="lsel"
+      className="-ml-1 h-11 bg-transparent text-sm"
       aria-label={label}
       value={locale}
       onChange={(e) => {
@@ -18,7 +18,7 @@ export function LanguageSwitch({ locale, label }: { locale: Locale; label: strin
       }}
     >
       {locales.map((l) => (
-        <option key={l} value={l}>
+        <option key={l} value={l} className="text-ink">
           {l.toUpperCase()}
         </option>
       ))}

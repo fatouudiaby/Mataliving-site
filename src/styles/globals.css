@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+/* Jetons de la marque : changer une valeur ici la change partout. */
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-paper: #fbfcf9; /* fond de page */
+  --color-mist: #e9ece2; /* fond des zones secondaires */
+  --color-line: #d3d8ca; /* filets et bordures */
+  --color-ink: #262d24; /* texte */
+  --color-muted: #596053; /* texte secondaire */
+  --color-olive-700: #46503f; /* couleur de la marque */
+  --color-olive-800: #343c32;
+  --color-olive-900: #262d24;
+  --color-sage: #a9b49a;
+  --color-brass: #b49a70; /* décoratif uniquement */
+  --color-danger: #9a4a3b;
+
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Pinyon Script", cursive;
+
+  --breakpoint-nav: 62.5rem;
+
+  /* Uniquement opacity, translate et scale : le navigateur les anime sans recalculer la page. */
+  --animate-arrive: arrive 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  --animate-tick: tick 0.25s ease-out backwards;
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+  @keyframes tick {
+    from {
+      opacity: 0;
+      scale: 0.5;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-balance;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
