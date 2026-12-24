@@ -82,13 +82,13 @@
 @utility slider {
   @apply h-12 w-full cursor-pointer appearance-none bg-transparent;
   &::-webkit-slider-runnable-track {
-    @apply h-1 rounded-full bg-sage;
+    @apply h-0.5 rounded-full bg-ink/20;
   }
   &::-moz-range-track {
-    @apply h-1 rounded-full bg-sage;
+    @apply h-0.5 rounded-full bg-ink/20;
   }
   &::-webkit-slider-thumb {
-    @apply -mt-3.5 size-8 appearance-none rounded-full border-4 border-cream bg-olive-700;
+    @apply -mt-3.75 size-8 appearance-none rounded-full border-4 border-cream bg-olive-700;
   }
   &::-moz-range-thumb {
     @apply size-6 rounded-full border-4 border-cream bg-olive-700;

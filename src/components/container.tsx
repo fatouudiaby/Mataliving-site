@@ -22,9 +22,25 @@ type HeadingProps = { eyebrow: string; title: string; lead?: string; onOlive?: b
 
 /** Début de section, toujours dans le même ordre : surtitre, titre, introduction. */
 export const SectionHeading = ({ eyebrow, title, lead, onOlive }: HeadingProps) => (
-  <div className="max-w-3xl">
+  <div>
     <Eyebrow onOlive={onOlive}>{eyebrow}</Eyebrow>
-    <h2 className="mt-4 text-[2.75rem] leading-none tracking-[-0.01em] sm:text-6xl">{title}</h2>
-    {lead && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{lead}</p>}
+    <h2 className="mt-4 text-[2.75rem] leading-[1.02] tracking-[-0.01em] lg:text-[3.25rem]">
+      {title}
+    </h2>
+    {lead && <p className="mt-5 text-lg leading-relaxed text-muted">{lead}</p>}
   </div>
 );
+
+/** Structure de toutes les sections : le titre à gauche, le contenu à droite. */
+export const Split = ({ aside, children }: { aside: ReactNode; children: ReactNode }) => (
+  <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12">
+    <div className="lg:col-span-5">
+      <div className="max-w-xl lg:sticky lg:top-32">{aside}</div>
+    </div>
+    <div className="lg:col-span-7">{children}</div>
+  </div>
+);
+
+/** Une information par ligne, séparée par un filet discret. Le premier et le dernier n'en ont pas au bord. */
+export const rows = (onOlive = false) =>
+  `divide-y text-lg leading-relaxed *:first:pt-0 *:last:pb-0 ${onOlive ? "divide-paper/12" : "divide-ink/10"}`;

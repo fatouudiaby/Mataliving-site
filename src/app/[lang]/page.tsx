@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { button } from "@/components/button";
 import { ContactForm } from "@/components/contact-form";
-import { Container, Eyebrow, SectionHeading } from "@/components/container";
+import { Container, Eyebrow, rows, SectionHeading, Split } from "@/components/container";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { PlanPicker } from "@/components/plan-picker";
@@ -69,33 +69,31 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </Container>
         </div>
 
-        <section className="pt-44 pb-24 sm:pt-52 sm:pb-32">
-          <Container className="grid gap-x-12 gap-y-7 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <SectionHeading eyebrow={t.overview.eyebrow} title={t.overview.title} />
-            </div>
-            <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-muted lg:col-span-5 lg:self-end">
-              <p>{t.overview.p1}</p>
-              <p>{t.overview.p2}</p>
-            </div>
+        <section className="pt-44 pb-20 sm:pt-52 sm:pb-28">
+          <Container>
+            <Split aside={<SectionHeading eyebrow={t.overview.eyebrow} title={t.overview.title} />}>
+              <div className="space-y-5 text-xl leading-relaxed lg:pt-8">
+                <p>{t.overview.p1}</p>
+                <p className="text-muted">{t.overview.p2}</p>
+              </div>
+            </Split>
           </Container>
         </section>
 
-        <section className="bg-mist py-24 sm:py-32">
-          <Container className="grid gap-x-12 gap-y-14 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <div className="lg:sticky lg:top-32">
-                <SectionHeading eyebrow={t.guarantees.eyebrow} title={t.guarantees.title} />
-              </div>
-            </div>
-            <ul className="space-y-12 sm:space-y-16 lg:col-span-6">
-              {t.guarantees.items.map((item) => (
-                <li key={item.title}>
-                  <h3 className="text-3xl leading-tight sm:text-4xl">{item.title}</h3>
-                  <p className="mt-3 max-w-lg text-lg leading-relaxed text-muted">{item.text}</p>
-                </li>
-              ))}
-            </ul>
+        <section className="bg-mist py-20 sm:py-28">
+          <Container>
+            <Split
+              aside={<SectionHeading eyebrow={t.guarantees.eyebrow} title={t.guarantees.title} />}
+            >
+              <ul className={rows()}>
+                {t.guarantees.items.map((item) => (
+                  <li key={item.title} className="py-7">
+                    <h3 className="text-3xl leading-tight">{item.title}</h3>
+                    <p className="mt-2 text-muted">{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </Split>
           </Container>
         </section>
 
@@ -116,102 +114,95 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </Container>
         </div>
 
-        <section className="py-24 sm:py-32" id="prestations">
-          <Container>
-            <SectionHeading eyebrow={t.services.eyebrow} title={t.services.title} />
-            <div className="mt-14 space-y-20 sm:mt-20 sm:space-y-28">
-              {serviceFamilies.map(({ id, services }) => (
-                <article
-                  key={id}
-                  className="group grid items-center gap-x-16 gap-y-8 lg:grid-cols-2"
-                >
-                  <div className="relative aspect-3/2 overflow-hidden rounded-3xl lg:group-even:order-last">
-                    <Image
-                      className="object-cover"
-                      src={`/images/photo-${id}.jpg`}
-                      alt=""
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 512px"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="text-4xl leading-none sm:text-5xl">
-                      {t.services.families[id].title}
-                    </h3>
-                    <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">
+        <section className="py-20 sm:py-28" id="prestations">
+          <Container className="space-y-16 sm:space-y-24">
+            <Split aside={<SectionHeading eyebrow={t.services.eyebrow} title={t.services.title} />}>
+              <p className="text-xl leading-relaxed lg:pt-8">{t.services.note}</p>
+            </Split>
+            {serviceFamilies.map(({ id, services }) => (
+              <Split
+                key={id}
+                aside={
+                  <>
+                    <div className="relative aspect-5/3 overflow-hidden rounded-3xl">
+                      <Image
+                        className="object-cover"
+                        src={`/images/photo-${id}.jpg`}
+                        alt=""
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 420px"
+                      />
+                    </div>
+                    <h3 className="mt-6 text-3xl leading-tight">{t.services.families[id].title}</h3>
+                    <p className="mt-2 text-lg leading-relaxed text-muted">
                       {t.services.families[id].text}
                     </p>
-                    <ul className="mt-7 divide-y divide-sage border-y border-sage text-lg">
-                      {services.map((service) => (
-                        <li key={service} className="py-3">
-                          {t.services.names[service]}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <p className="mt-20 max-w-2xl leading-relaxed text-muted">{t.services.note}</p>
+                  </>
+                }
+              >
+                <ul className={rows()}>
+                  {services.map((service) => (
+                    <li key={service} className="py-4">
+                      {t.services.names[service]}
+                    </li>
+                  ))}
+                </ul>
+              </Split>
+            ))}
           </Container>
         </section>
 
-        <section className="bg-olive-700 py-24 text-paper sm:py-32" id="fonctionnement">
+        <section className="bg-olive-700 py-20 text-paper sm:py-28" id="fonctionnement">
           <Container>
-            <SectionHeading onOlive eyebrow={t.process.eyebrow} title={t.process.title} />
-            {/* Le filet relie les étapes : vertical sur mobile, horizontal ensuite. */}
-            <ol className="mt-14 grid sm:mt-20 lg:grid-cols-5">
-              {t.process.steps.map((step, i) => (
-                <li
-                  key={step}
-                  className="relative border-l border-sage/50 pb-10 pl-8 last:border-transparent last:pb-0 lg:border-t lg:border-l-0 lg:pt-8 lg:pr-7 lg:pb-0 lg:pl-0 lg:last:border-sage/50"
-                >
-                  <span
-                    className="absolute top-1.5 -left-1.5 size-3 rounded-full bg-brass-light lg:-top-1.5 lg:left-0"
-                    aria-hidden="true"
-                  />
-                  <span
-                    className="block font-serif text-5xl leading-none text-brass-light lg:text-7xl"
-                    aria-hidden="true"
-                  >
-                    {i + 1}
-                  </span>
-                  <p className="mt-3 max-w-md text-lg leading-relaxed lg:mt-5 lg:text-base">
-                    {step}
-                  </p>
-                </li>
-              ))}
-            </ol>
+            <Split
+              aside={<SectionHeading onOlive eyebrow={t.process.eyebrow} title={t.process.title} />}
+            >
+              <ol className={rows(true)}>
+                {t.process.steps.map((step, i) => (
+                  <li key={step} className="flex items-center gap-6 py-6">
+                    <span
+                      className="w-8 shrink-0 font-serif text-5xl leading-none text-brass-light lining-nums"
+                      aria-hidden="true"
+                    >
+                      {i + 1}
+                    </span>
+                    <p>{step}</p>
+                  </li>
+                ))}
+              </ol>
+            </Split>
           </Container>
         </section>
 
-        <section className="py-24 sm:py-32" id="formules">
+        <section className="py-20 sm:py-28" id="formules">
           <Container>
-            <SectionHeading eyebrow={t.plans.eyebrow} title={t.plans.title} lead={t.plans.lead} />
             <PlanPicker locale={lang} plans={plans} t={t.plans} />
           </Container>
         </section>
 
-        <section className="bg-mist py-24 sm:py-32" id="contact">
-          <Container className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <SectionHeading eyebrow={t.contact.eyebrow} title={t.contact.title} />
-              <p className="mt-4 leading-relaxed text-muted">
-                {t.contact.direct}{" "}
-                <a
-                  className="text-ink underline underline-offset-4"
-                  href={`mailto:${contactEmail}`}
-                >
-                  {contactEmail}
-                </a>
-              </p>
-            </div>
-            <div className="lg:col-span-7">
+        <section className="bg-mist py-20 sm:py-28" id="contact">
+          <Container>
+            <Split
+              aside={
+                <>
+                  <SectionHeading eyebrow={t.contact.eyebrow} title={t.contact.title} />
+                  <p className="mt-5 text-lg leading-relaxed text-muted">
+                    {t.contact.direct}{" "}
+                    <a
+                      className="text-ink underline underline-offset-4"
+                      href={`mailto:${contactEmail}`}
+                    >
+                      {contactEmail}
+                    </a>
+                  </p>
+                </>
+              }
+            >
               <ContactForm
                 locale={lang}
                 t={{ form: t.form, contact: t.contact, demo: t.demo, legal: t.legal }}
               />
-            </div>
+            </Split>
           </Container>
         </section>
       </main>
