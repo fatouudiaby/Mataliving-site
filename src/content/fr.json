@@ -236,7 +236,13 @@
   "login": {
     "title": "Connexion",
     "soon": "L’espace client n’est pas encore ouvert.",
-    "noAccount": "Pas encore de compte ? Demander un compte"
+    "includes": "Vous y retrouverez :",
+    "items": [
+      "vos rapports de visite, avec photos",
+      "le suivi de vos clés",
+      "vos devis et vos factures"
+    ],
+    "contact": "Nous écrire"
   },
   "demo": "Mode démonstration : rien n’a été envoyé ni enregistré.",
   "legal": {

@@ -236,7 +236,13 @@
   "login": {
     "title": "Log in",
     "soon": "The client area is not open yet.",
-    "noAccount": "No account yet? Request an account"
+    "includes": "There you will find:",
+    "items": [
+      "your visit reports, with photos",
+      "the record of your keys",
+      "your quotes and invoices"
+    ],
+    "contact": "Write to us"
   },
   "demo": "Demonstration mode: nothing was sent or saved.",
   "legal": {

@@ -236,7 +236,13 @@
   "login": {
     "title": "Iniciar sesión",
     "soon": "El espacio de cliente aún no está abierto.",
-    "noAccount": "¿Aún no tiene cuenta? Solicitar una cuenta"
+    "includes": "Allí encontrará:",
+    "items": [
+      "sus informes de visita, con fotos",
+      "el seguimiento de sus llaves",
+      "sus presupuestos y facturas"
+    ],
+    "contact": "Escribirnos"
   },
   "demo": "Modo de demostración: no se ha enviado ni guardado nada.",
   "legal": {
