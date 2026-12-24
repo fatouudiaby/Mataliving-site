@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "title": "Mata Living — Votre patrimoine, notre présence",
+    "description": "Conciergerie pour résidences secondaires à Orléans et dans son agglomération : visites régulières, entretien, gestion des clés et rapports photo."
+  },
+  "brand": { "tagline": "Présence & résidences" },
+  "nav": {
+    "overview": "Présentation",
+    "guarantees": "Garanties",
+    "services": "Prestations",
+    "process": "Fonctionnement",
+    "plans": "Formules",
+    "contact": "Contact",
+    "login": "Connexion",
+    "requestAccount": "Demander un compte",
+    "language": "Langue",
+    "sections": "Sections",
+    "skip": "Aller au contenu"
+  },
+  "hero": {
+    "eyebrow": "Gestion de résidences secondaires",
+    "title": "Votre patrimoine,",
+    "titleAccent": "notre présence.",
+    "lead": "Visites, entretien, clés, rapports photos : nous veillons sur votre résidence secondaire en votre absence.",
+    "start": "Commencer",
+    "seePlans": "Voir nos formules",
+    "scroll": "Faites défiler"
+  },
+  "overview": {
+    "eyebrow": "Présentation",
+    "title": "Une conciergerie de présence, élégante et rigoureuse.",
+    "p1": "Mata Living veille sur les résidences secondaires de propriétaires qui ne les louent pas. Un abonnement mensuel fixe, des visites régulières selon la formule, et des prestations à la carte quand vous en avez besoin.",
+    "p2": "Vous louez votre logement ? Ce site ne s’adresse pas aux logements loués : leur gestion passe directement par Airbnb."
+  },
+  "guarantees": {
+    "eyebrow": "Ce qui vous est garanti",
+    "title": "Confier ses clés, sans y penser.",
+    "items": [
+      {
+        "title": "Une présence tracée",
+        "text": "Chaque passage donne lieu à un rapport daté, avec photos, consultable dans votre espace. Vous savez ce qui a été fait, et quand."
+      },
+      {
+        "title": "Vos clés sous contrôle",
+        "text": "Chaque remise et chaque retour de clés sont enregistrés, avec la date et la personne. À tout moment, vous savez qui les détient."
+      },
+      {
+        "title": "Rien sans votre accord",
+        "text": "Chaque intervention est demandée, puis confirmée une à une. Aucun devis n’est engagé sans votre acceptation, et vous êtes prévenu 48 h et 24 h avant chaque passage."
+      },
+      {
+        "title": "Vos accès restent vos accès",
+        "text": "Codes, clés, alarmes, consignes : ces informations ne sont visibles que de vous et de Mata Living, et ne sont jamais transmises à un tiers sans votre accord."
+      }
+    ]
+  },
+  "banner": {
+    "line1": "Orléans et son agglomération.",
+    "line2": "Nous veillons sur vos logements comme sur les nôtres."
+  },
+  "services": {
+    "eyebrow": "Nos prestations",
+    "title": "Une attention à chaque détail.",
+    "note": "Les formules Essentiel, Confort et Prestige comprennent 4 visites régulières par mois et par logement ; la formule Ponctuelle n’en comprend aucune. Le reste se demande à la carte, avec un devis avant toute intervention.",
+    "families": {
+      "veiller": {
+        "title": "Veiller sur le logement",
+        "text": "Des passages réguliers, un œil sur tout ce qui peut se dégrader en votre absence, et un rapport photo après chaque passage."
+      },
+      "entretenir": {
+        "title": "Entretenir et préparer",
+        "text": "Un logement propre, entretenu et prêt à vivre à chacune de vos arrivées."
+      },
+      "recevoir": {
+        "title": "Recevoir et coordonner",
+        "text": "Nous ouvrons la porte à votre place et suivons les intervenants jusqu’au bout."
+      }
+    },
+    "names": {
+      "visite-reguliere": "Visite régulière du logement",
+      "visite-spontanee": "Visite spontanée du logement",
+      "etat-general": "Vérification de l’état général",
+      "equipements": "Contrôle des équipements",
+      "aeration": "Aération et entretien courant",
+      "rapport": "Rapport de visite avec photos",
+      "menage": "Ménage et remise en état",
+      "preparation": "Préparation avant arrivée",
+      "linge": "Gestion du linge",
+      "maintenance": "Petite maintenance",
+      "cles": "Gestion et suivi des clés",
+      "livraisons": "Réception de livraisons/prestataires",
+      "presence": "Présence lors d’interventions techniques",
+      "coordination": "Coordination de prestations extérieures",
+      "travaux": "Suivi des travaux et anomalies"
+    }
+  },
+  "process": {
+    "eyebrow": "Fonctionnement",
+    "title": "Un suivi transparent.",
+    "steps": [
+      "Créez votre compte et vos logements",
+      "Demandez une prestation et un créneau",
+      "Mata Living confirme manuellement",
+      "Rappels 48 h et 24 h avant",
+      "Rapport avec photos, devis, facture"
+    ]
+  },
+  "plans": {
+    "eyebrow": "Nos formules",
+    "title": "Abonnements",
+    "lead": "Un prix fixe par mois. Réservé aux résidences secondaires non louées.",
+    "howMany": "Combien de logements ?",
+    "homes": { "one": "{n} logement", "other": "{n} logements" },
+    "orMore": "{homes} ou plus",
+    "upTo": { "one": "Jusqu’à {n} logement", "other": "Jusqu’à {n} logements" },
+    "perMonth": "/mois",
+    "visits": {
+      "one": "{n} visite régulière incluse par mois et par logement",
+      "other": "{n} visites régulières incluses par mois et par logement"
+    },
+    "recommended": "Recommandé pour vous",
+    "choose": "Choisir cette formule"
+  },
+  "form": {
+    "lastName": "Nom",
+    "firstName": "Prénom",
+    "email": "Email",
+    "phone": "Numéro de téléphone",
+    "phoneOptional": "Téléphone (facultatif)",
+    "message": "Message",
+    "plan": "Abonnement choisi",
+    "notRented": "Je confirme que ma résidence secondaire n’est pas mise en location.",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "email": "Cette adresse email n’est pas valide.",
+      "tooShort": "Votre message est trop court.",
+      "tooLong": "Ce texte est trop long.",
+      "plan": "Choisissez une formule.",
+      "notRented": "Le service est réservé aux résidences non louées.",
+      "server": "L’envoi a échoué. Réessayez dans un instant."
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Parlons de votre logement.",
+    "privacy": "Vos données servent uniquement à répondre à votre demande.",
+    "success": "Message envoyé. Nous vous répondrons rapidement."
+  },
+  "account": {
+    "title": "Demander un compte",
+    "lead": "Votre demande sera examinée par Mata Living. Après validation, vous recevrez un identifiant unique et un code provisoire.",
+    "submit": "Envoyer ma demande",
+    "privacy": "Vos données servent uniquement à étudier votre demande et à gérer votre compte.",
+    "success": "Demande envoyée. Mata Living vous recontactera après validation.",
+    "hasAccount": "J’ai déjà un compte"
+  },
+  "login": {
+    "title": "Connexion",
+    "soon": "L’espace client de cette nouvelle version est en cours de construction.",
+    "noAccount": "Pas de compte ? Faire une demande"
+  },
+  "demo": "Mode démonstration : rien n’a été envoyé ni enregistré.",
+  "legal": {
+    "mentions": "Mentions légales",
+    "cgv": "Conditions générales",
+    "confidentialite": "Politique de confidentialité",
+    "note": "",
+    "back": "Retour au site"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n’existe pas ou a été déplacée."
+  }
+}

@@ -1,0 +1,18 @@
+Éditeur du site
+Mata Living, nom commercial de [prénom et nom], entrepreneur individuel (EI)
+Adresse professionnelle : [adresse complète]
+SIRET : [à compléter dès réception du numéro d’immatriculation]
+[Registre d’immatriculation et numéro, le cas échéant]
+TVA non applicable, art. 293 B du CGI
+Téléphone : [numéro] — Email : contact@mataliving.fr
+Directrice de la publication : [prénom et nom]
+
+Hébergement
+Le site est hébergé par GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — github.com
+Les données sont hébergées par Supabase, région Europe (Irlande) — supabase.com
+
+Propriété intellectuelle
+L’ensemble des contenus de ce site (textes, images, identité visuelle, structure) est la propriété de [DÉNOMINATION SOCIALE], sauf mention contraire. Toute reproduction ou représentation, totale ou partielle, sans autorisation écrite préalable est interdite.
+
+Signaler un contenu
+Pour toute question ou réclamation concernant ce site : contact@mataliving.fr
