@@ -119,35 +119,34 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <Split aside={<SectionHeading eyebrow={t.services.eyebrow} title={t.services.title} />}>
               <p className="text-xl leading-relaxed lg:pt-8">{t.services.note}</p>
             </Split>
-            {serviceFamilies.map(({ id, services }) => (
-              <Split
-                key={id}
-                aside={
-                  <>
-                    <div className="relative aspect-5/3 overflow-hidden rounded-3xl">
-                      <Image
-                        className="object-cover"
-                        src={`/images/photo-${id}.jpg`}
-                        alt=""
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 420px"
-                      />
-                    </div>
-                    <h3 className="mt-6 text-3xl leading-tight">{t.services.families[id].title}</h3>
-                    <p className="mt-2 text-lg leading-relaxed text-muted">
-                      {t.services.families[id].text}
-                    </p>
-                  </>
-                }
-              >
-                <ul className={rows()}>
-                  {services.map((service) => (
-                    <li key={service} className="py-4">
-                      {t.services.names[service]}
-                    </li>
-                  ))}
-                </ul>
-              </Split>
+            {/* Sur grand écran, la photo passe d'un côté à l'autre ; sur mobile, elle reste au-dessus. */}
+            {serviceFamilies.map(({ id, services }, i) => (
+              <article key={id} className="grid items-center gap-x-16 gap-y-7 lg:grid-cols-2">
+                <div
+                  className={`relative aspect-3/2 overflow-hidden rounded-3xl lg:aspect-5/4 ${i % 2 ? "lg:order-last" : ""}`}
+                >
+                  <Image
+                    className="object-cover"
+                    src={`/images/photo-${id}.jpg`}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 512px"
+                  />
+                </div>
+                <div>
+                  <h3 className="text-4xl leading-tight">{t.services.families[id].title}</h3>
+                  <p className="mt-2 text-lg leading-relaxed text-muted">
+                    {t.services.families[id].text}
+                  </p>
+                  <ul className={`mt-8 ${rows()}`}>
+                    {services.map((service) => (
+                      <li key={service} className="py-3.5">
+                        {t.services.names[service]}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
             ))}
           </Container>
         </section>
