@@ -33,15 +33,17 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <main id="contenu">
         <div className="overflow-x-clip bg-olive-800 text-paper">
-          <Container className="grid gap-12 pt-14 lg:min-h-150 lg:grid-cols-2 lg:pt-0">
+          <Container className="grid gap-9 pt-10 sm:pt-14 lg:min-h-150 lg:gap-12 lg:grid-cols-2 lg:pt-0">
             <div className="lg:self-center lg:py-20">
               <Eyebrow onOlive>{t.hero.eyebrow}</Eyebrow>
               <h1 className="mt-5 text-[clamp(2.9rem,5.2vw,4.5rem)] leading-[0.98]">
                 <span className="block">{t.hero.title}</span>{" "}
                 <em className="block text-brass">{t.hero.titleAccent}</em>
               </h1>
-              <p className="mt-7 max-w-md text-lg leading-relaxed text-mist">{t.hero.lead}</p>
-              <div className="mt-9 flex flex-wrap gap-3">
+              <p className="mt-5 max-w-md text-lg sm:mt-7 leading-relaxed text-mist">
+                {t.hero.lead}
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row">
                 <Link className={button("light")} href={`/${lang}/demande-de-compte`}>
                   {t.nav.requestAccount}
                 </Link>
@@ -52,7 +54,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </div>
             <div className="relative -mx-5 sm:-mx-8 lg:mx-0">
               {/* Sur grand écran, la photo va jusqu'au bord droit de la fenêtre. */}
-              <div className="relative h-72 sm:h-96 lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[calc(50vw-1.5rem)]">
+              <div className="relative h-60 sm:h-96 lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[calc(50vw-1.5rem)]">
                 <Image
                   className="object-cover"
                   src="/images/photo-accueil.jpg"
@@ -63,7 +65,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                   fetchPriority="high"
                 />
               </div>
-              <div className="relative mx-5 -mt-20 -mb-20 max-w-sm sm:mx-8 lg:absolute lg:bottom-0 lg:left-10 lg:m-0 lg:w-90 lg:translate-y-20">
+              <div className="relative mx-5 -mt-40 -mb-20 sm:-mt-20 max-w-sm sm:mx-8 lg:absolute lg:bottom-0 lg:left-10 lg:m-0 lg:w-90 lg:translate-y-20">
                 <VisitReport locale={lang} t={t.report} />
               </div>
             </div>
