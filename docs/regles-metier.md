@@ -2,7 +2,7 @@
 
 Règles de l'ancienne application, à reprendre dans la nouvelle version. Les chemins de
 menus et `js/app.js` désignent l'ancienne application : son code complet reste dans
-l'historique git (`git show 3886d75:js/app.js`).
+l'historique git (`git show 8be2d3f:js/app.js`).
 
 ## TVA (décembre 2026)
 
