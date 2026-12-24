@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "title": "Second-home care in Orléans — Mata Living",
+    "description": "We look after your second home in Orléans and the surrounding area: regular visits, upkeep, key handling and reports with photos."
+  },
+  "brand": {
+    "tagline": "Presence & residences"
+  },
+  "nav": {
+    "services": "Services",
+    "process": "How it works",
+    "plans": "Plans",
+    "contact": "Contact",
+    "login": "Log in",
+    "requestAccount": "Request an account",
+    "language": "Language",
+    "skip": "Skip to content",
+    "menu": "Menu"
+  },
+  "hero": {
+    "eyebrow": "Second-home care in Orléans",
+    "title": "Your property,",
+    "lead": "We look after your second home while you are away: visits, upkeep, key handling. After every visit, you can read a report with photos.",
+    "seePlans": "See our plans",
+    "titleAccent": "our presence."
+  },
+  "report": {
+    "title": "Visit report",
+    "example": "Example",
+    "checks": [
+      {
+        "label": "Rooms aired",
+        "result": "Done"
+      },
+      {
+        "label": "Equipment",
+        "result": "Checked"
+      },
+      {
+        "label": "Leaks, damp",
+        "result": "Nothing to report"
+      },
+      {
+        "label": "Shutters and locks",
+        "result": "Checked"
+      }
+    ],
+    "keysLabel": "Keys",
+    "keys": "Held by Mata Living",
+    "photos": "4 photos attached",
+    "seeFull": "See a full example",
+    "full": {
+      "title": "Sample visit report",
+      "lead": "This is what you read in your client area after a visit. The property and the findings are fictional.",
+      "property": {
+        "label": "Property",
+        "value": "House in Orléans"
+      },
+      "service": {
+        "label": "Service",
+        "value": "Regular visit"
+      },
+      "date": "Date",
+      "time": {
+        "label": "Time",
+        "value": "9:00 to 9:45"
+      },
+      "summaryTitle": "Summary",
+      "summary": "The property is in good condition. One thing to fix: a living room shutter does not close properly.",
+      "checksTitle": "What we checked",
+      "details": [
+        "Every room, for 30 minutes.",
+        "Heating, fridge and water heater running.",
+        "Kitchen, bathroom and cellar dry.",
+        "Locks in good condition. One living room shutter does not close properly."
+      ],
+      "followTitle": "What we suggest",
+      "follow": "A hinge on the shutter is worn. We can have it replaced. You receive a quote, and nothing goes ahead without your approval.",
+      "keysTitle": "Your keys",
+      "keysText": "One set, held by Mata Living. No handover during this visit.",
+      "photosTitle": "Photos",
+      "captions": [
+        "Living room, after airing",
+        "Dining room, no sign of damp",
+        "Ceiling and window, no water coming in",
+        "Window on the garden side"
+      ],
+      "nextTitle": "Receive these reports",
+      "next": "Request an account, then add your property."
+    }
+  },
+  "overview": {
+    "eyebrow": "Overview",
+    "title": "For second homes that are not rented out.",
+    "p1": "We visit your property regularly, depending on your plan, for a fixed monthly price. You request everything else as you need it.",
+    "p2": "Do you rent out your property? Our plans do not cover rented properties: they are managed directly through Airbnb."
+  },
+  "guarantees": {
+    "eyebrow": "Staying informed",
+    "title": "Know what is happening at home, even from afar.",
+    "items": [
+      {
+        "title": "A report after every visit",
+        "text": "It is dated, includes photos and is available in your account. You know what was done, and when."
+      },
+      {
+        "title": "Keys tracked at every handover",
+        "text": "Each time keys are handed over or returned, we record the date and the person. You always know who holds them."
+      },
+      {
+        "title": "Nothing without your agreement",
+        "text": "You request a service, we confirm it. No quote goes ahead without your acceptance. You receive a reminder 48 h and 24 h before each visit."
+      },
+      {
+        "title": "Codes that stay confidential",
+        "text": "Codes, keys, alarms, instructions: only you and we can see this information. We never pass it to a third party without your agreement."
+      }
+    ]
+  },
+  "banner": {
+    "line1": "Orléans and the surrounding area.",
+    "line2": "When you are away, we are there."
+  },
+  "services": {
+    "eyebrow": "Our services",
+    "title": "What we do in your home.",
+    "note": "The Essentiel, Confort and Prestige plans include 4 regular visits per month and per property. The Ponctuelle plan includes none. Every additional service is quoted before any work begins.",
+    "families": {
+      "veiller": {
+        "title": "Watching over the property",
+        "text": "We check the general condition and the equipment, and tell you about anything that deteriorates while you are away."
+      },
+      "entretenir": {
+        "title": "Upkeep and preparation",
+        "text": "Cleaning, linen, minor maintenance: you arrive to a clean home, ready to live in."
+      },
+      "recevoir": {
+        "title": "Access and coordination",
+        "text": "We let in deliveries and contractors for you, and follow the work through to the end."
+      }
+    },
+    "names": {
+      "visite-reguliere": "Regular property visit",
+      "visite-spontanee": "Unscheduled property visit",
+      "etat-general": "General condition check",
+      "equipements": "Equipment check",
+      "aeration": "Airing and routine upkeep",
+      "rapport": "Visit report with photos",
+      "menage": "Cleaning and tidying",
+      "preparation": "Preparation before arrival",
+      "linge": "Linen service",
+      "maintenance": "Minor maintenance",
+      "cles": "Key handling and tracking",
+      "livraisons": "Receiving deliveries and contractors",
+      "presence": "Attendance during technical work",
+      "coordination": "Coordinating outside services",
+      "travaux": "Monitoring of works and faults"
+    }
+  },
+  "process": {
+    "eyebrow": "How it works",
+    "title": "From request to report.",
+    "steps": [
+      "You request an account, then add your properties.",
+      "You request a service and a time slot.",
+      "You accept the quote, then we confirm the time slot.",
+      "You receive a reminder 48 h and 24 h before the visit.",
+      "You view the report with photos and your invoices."
+    ]
+  },
+  "plans": {
+    "eyebrow": "Our plans",
+    "title": "A price based on how many properties you have.",
+    "lead": "A fixed monthly subscription, only for second homes that are not rented out.",
+    "howMany": "How many properties?",
+    "homes": {
+      "one": "{n} property",
+      "other": "{n} properties"
+    },
+    "orMore": "{homes} or more",
+    "upTo": {
+      "one": "For {n} property",
+      "other": "Up to {n} properties"
+    },
+    "perMonth": "/month",
+    "visits": {
+      "one": "{n} regular visit included per month and per property",
+      "other": "{n} regular visits included per month and per property"
+    },
+    "recommended": "Recommended for you",
+    "choose": "Choose this plan",
+    "noVisits": "No visits included: additional services, with a quote first"
+  },
+  "form": {
+    "lastName": "Last name",
+    "firstName": "First name",
+    "email": "Email",
+    "phone": "Phone number",
+    "phoneOptional": "Phone (optional)",
+    "message": "Message",
+    "plan": "Chosen plan",
+    "notRented": "I confirm that my second home is not rented out.",
+    "send": "Send my message",
+    "sending": "Sending…",
+    "errors": {
+      "required": "This field is required.",
+      "email": "Check this email address. Example: name@example.com",
+      "tooShort": "Your message is too short: write at least 5 characters.",
+      "tooLong": "This text is too long. Please shorten it.",
+      "plan": "Choose a plan.",
+      "notRented": "Tick this box to continue: the service is only for second homes that are not rented out.",
+      "server": "Sending failed. Please try again in a moment."
+    },
+    "fullName": "Full name"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let’s talk about your property.",
+    "privacy": "Your details are used only to answer your enquiry.",
+    "success": "Message sent. We will reply as soon as we can.",
+    "direct": "Prefer email? Write to us at"
+  },
+  "account": {
+    "title": "Request an account",
+    "lead": "We review every request before opening an account.",
+    "details": "Your details",
+    "submit": "Send my request",
+    "privacy": "Your details are used only to review your request and manage your account.",
+    "success": "Request sent. We will contact you once we have reviewed it.",
+    "hasAccount": "I already have an account",
+    "nextTitle": "What happens next",
+    "next": [
+      "We review your request.",
+      "You receive a username and a temporary code to log in.",
+      "You add your property and request a first service."
+    ]
+  },
+  "login": {
+    "title": "Log in",
+    "soon": "The client area is not open yet.",
+    "includes": "There you will find:",
+    "items": [
+      "your visit reports, with photos",
+      "the record of your keys",
+      "your quotes and invoices"
+    ],
+    "contact": "Write to us"
+  },
+  "demo": "Demonstration mode: nothing was sent or saved.",
+  "legal": {
+    "mentions": "Legal notice",
+    "cgv": "Terms and conditions",
+    "confidentialite": "Privacy policy",
+    "note": "These legal documents are published in French, the language of the contract. Ask us for a translation if you need one.",
+    "back": "Back to the home page",
+    "contents": "Contents"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist or has been moved."
+  }
+}

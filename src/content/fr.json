@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "title": "Conciergerie pour résidences secondaires à Orléans — Mata Living",
+    "description": "Nous veillons sur votre résidence secondaire à Orléans et dans son agglomération : visites régulières, entretien, gestion des clés et rapports avec photos."
+  },
+  "brand": {
+    "tagline": "Présence & résidences"
+  },
+  "nav": {
+    "services": "Prestations",
+    "process": "Fonctionnement",
+    "plans": "Formules",
+    "contact": "Contact",
+    "login": "Connexion",
+    "requestAccount": "Demander un compte",
+    "language": "Langue",
+    "skip": "Aller au contenu",
+    "menu": "Menu"
+  },
+  "hero": {
+    "eyebrow": "Conciergerie de résidences secondaires à Orléans",
+    "title": "Votre patrimoine,",
+    "lead": "Nous veillons sur votre résidence secondaire en votre absence : visites, entretien, gestion des clés. Après chaque visite, vous consultez un rapport avec photos.",
+    "seePlans": "Voir nos formules",
+    "titleAccent": "notre présence."
+  },
+  "report": {
+    "title": "Rapport de visite",
+    "example": "Exemple",
+    "checks": [
+      {
+        "label": "Aération des pièces",
+        "result": "Faite"
+      },
+      {
+        "label": "Équipements",
+        "result": "Contrôlés"
+      },
+      {
+        "label": "Fuites, humidité",
+        "result": "Rien à signaler"
+      },
+      {
+        "label": "Volets et serrures",
+        "result": "Vérifiés"
+      }
+    ],
+    "keysLabel": "Clés",
+    "keys": "Détenues par Mata Living",
+    "photos": "4 photos jointes",
+    "seeFull": "Voir un exemple complet",
+    "full": {
+      "title": "Exemple de rapport de visite",
+      "lead": "Voici ce que vous consultez dans votre espace après une visite. Le logement et les constats sont fictifs.",
+      "property": {
+        "label": "Logement",
+        "value": "Maison à Orléans"
+      },
+      "service": {
+        "label": "Prestation",
+        "value": "Visite régulière"
+      },
+      "date": "Date",
+      "time": {
+        "label": "Horaires",
+        "value": "De 9 h à 9 h 45"
+      },
+      "summaryTitle": "En résumé",
+      "summary": "Le logement est en bon état. Un point à traiter : un volet du séjour ferme mal.",
+      "checksTitle": "Ce que nous avons vérifié",
+      "details": [
+        "Toutes les pièces, pendant 30 minutes.",
+        "Chauffage, réfrigérateur et chauffe-eau en marche.",
+        "Cuisine, salle de bains et cave sèches.",
+        "Serrures en bon état. Un volet du séjour ferme mal."
+      ],
+      "followTitle": "Ce que nous vous proposons",
+      "follow": "Une charnière du volet est usée. Nous pouvons la faire remplacer. Vous recevez un devis, et rien n’est engagé sans votre accord.",
+      "keysTitle": "Vos clés",
+      "keysText": "Un jeu, détenu par Mata Living. Aucune remise pendant cette visite.",
+      "photosTitle": "Photos",
+      "captions": [
+        "Séjour, après aération",
+        "Salle à manger, aucune trace d’humidité",
+        "Plafond et fenêtre, aucune infiltration",
+        "Fenêtre côté jardin"
+      ],
+      "nextTitle": "Recevoir ces rapports",
+      "next": "Demandez un compte, puis ajoutez votre logement."
+    }
+  },
+  "overview": {
+    "eyebrow": "Présentation",
+    "title": "Pour les résidences secondaires que l’on ne loue pas.",
+    "p1": "Nous passons régulièrement dans votre logement, selon la formule choisie, pour un prix mensuel fixe. Vous demandez le reste à la carte, quand vous en avez besoin.",
+    "p2": "Vous louez votre logement ? Nos formules ne couvrent pas les logements loués : leur gestion passe directement par Airbnb."
+  },
+  "guarantees": {
+    "eyebrow": "Votre suivi",
+    "title": "Savoir ce qui se passe chez vous, même de loin.",
+    "items": [
+      {
+        "title": "Un rapport après chaque visite",
+        "text": "Il est daté, avec photos, et vous le consultez dans votre espace. Vous savez ce qui a été fait, et quand."
+      },
+      {
+        "title": "Des clés suivies à chaque remise",
+        "text": "À chaque remise et à chaque retour, nous enregistrons la date et la personne. Vous savez à tout moment qui détient vos clés."
+      },
+      {
+        "title": "Rien sans votre accord",
+        "text": "Vous demandez une intervention, nous la confirmons. Aucun devis n’est engagé sans votre acceptation. Vous recevez un rappel 48 h et 24 h avant chaque passage."
+      },
+      {
+        "title": "Des codes qui restent confidentiels",
+        "text": "Codes, clés, alarmes, consignes : ces informations ne sont visibles que de vous et de nous. Nous ne les transmettons jamais à un tiers sans votre accord."
+      }
+    ]
+  },
+  "banner": {
+    "line1": "Orléans et son agglomération.",
+    "line2": "Quand vous n’êtes pas là, nous y sommes."
+  },
+  "services": {
+    "eyebrow": "Nos prestations",
+    "title": "Ce que nous faisons chez vous.",
+    "note": "Les formules Essentiel, Confort et Prestige comprennent 4 visites régulières par mois et par logement. La formule Ponctuelle n’en comprend aucune. Toute prestation à la carte fait l’objet d’un devis avant l’intervention.",
+    "families": {
+      "veiller": {
+        "title": "Veiller sur le logement",
+        "text": "Nous vérifions l’état général et les équipements, et nous vous signalons ce qui se dégrade en votre absence."
+      },
+      "entretenir": {
+        "title": "Entretenir et préparer",
+        "text": "Ménage, linge, petite maintenance : vous arrivez dans un logement propre et prêt à vivre."
+      },
+      "recevoir": {
+        "title": "Recevoir et coordonner",
+        "text": "Nous ouvrons à votre place aux livreurs et aux artisans, et nous suivons les travaux jusqu’au bout."
+      }
+    },
+    "names": {
+      "visite-reguliere": "Visite régulière du logement",
+      "visite-spontanee": "Visite spontanée du logement",
+      "etat-general": "Vérification de l’état général",
+      "equipements": "Contrôle des équipements",
+      "aeration": "Aération et entretien courant",
+      "rapport": "Rapport de visite avec photos",
+      "menage": "Ménage et remise en état",
+      "preparation": "Préparation avant arrivée",
+      "linge": "Gestion du linge",
+      "maintenance": "Petite maintenance",
+      "cles": "Gestion et suivi des clés",
+      "livraisons": "Réception de livraisons et de prestataires",
+      "presence": "Présence lors d’interventions techniques",
+      "coordination": "Coordination de prestations extérieures",
+      "travaux": "Suivi des travaux et anomalies"
+    }
+  },
+  "process": {
+    "eyebrow": "Fonctionnement",
+    "title": "De la demande au rapport.",
+    "steps": [
+      "Vous demandez un compte, puis vous ajoutez vos logements.",
+      "Vous demandez une prestation et un créneau.",
+      "Vous acceptez le devis, puis nous confirmons le créneau.",
+      "Vous recevez un rappel 48 h et 24 h avant l’intervention.",
+      "Vous consultez le rapport avec photos et vos factures."
+    ]
+  },
+  "plans": {
+    "eyebrow": "Nos formules",
+    "title": "Un prix selon le nombre de logements.",
+    "lead": "L’abonnement est mensuel, à prix fixe, et réservé aux résidences secondaires non louées.",
+    "howMany": "Combien de logements ?",
+    "homes": {
+      "one": "{n} logement",
+      "other": "{n} logements"
+    },
+    "orMore": "{homes} ou plus",
+    "upTo": {
+      "one": "Pour {n} logement",
+      "other": "Jusqu’à {n} logements"
+    },
+    "perMonth": "/mois",
+    "visits": {
+      "one": "{n} visite régulière incluse par mois et par logement",
+      "other": "{n} visites régulières incluses par mois et par logement"
+    },
+    "recommended": "Recommandé pour vous",
+    "choose": "Choisir cette formule",
+    "noVisits": "Sans visite incluse : prestations à la carte, sur devis"
+  },
+  "form": {
+    "lastName": "Nom",
+    "firstName": "Prénom",
+    "email": "Email",
+    "phone": "Numéro de téléphone",
+    "phoneOptional": "Téléphone (facultatif)",
+    "message": "Message",
+    "plan": "Formule choisie",
+    "notRented": "Je confirme que ma résidence secondaire n’est pas mise en location.",
+    "send": "Envoyer mon message",
+    "sending": "Envoi…",
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "email": "Vérifiez cette adresse email. Exemple : nom@exemple.fr",
+      "tooShort": "Votre message est trop court : écrivez au moins 5 caractères.",
+      "tooLong": "Ce texte est trop long. Raccourcissez-le.",
+      "plan": "Choisissez une formule.",
+      "notRented": "Cochez cette case pour continuer : le service est réservé aux résidences secondaires non louées.",
+      "server": "L’envoi a échoué. Réessayez dans un instant."
+    },
+    "fullName": "Nom et prénom"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Parlons de votre logement.",
+    "privacy": "Vos données servent uniquement à répondre à votre demande.",
+    "success": "Message envoyé. Nous vous répondrons dès que possible.",
+    "direct": "Vous préférez l’email ? Écrivez-nous à"
+  },
+  "account": {
+    "title": "Demander un compte",
+    "lead": "Nous étudions chaque demande avant d’ouvrir un compte.",
+    "details": "Vos coordonnées",
+    "submit": "Envoyer ma demande",
+    "privacy": "Vos données servent uniquement à étudier votre demande et à gérer votre compte.",
+    "success": "Demande envoyée. Nous vous recontacterons après l’avoir étudiée.",
+    "hasAccount": "J’ai déjà un compte",
+    "nextTitle": "Et ensuite",
+    "next": [
+      "Nous étudions votre demande.",
+      "Vous recevez un identifiant et un code provisoire pour vous connecter.",
+      "Vous ajoutez votre logement et demandez une première prestation."
+    ]
+  },
+  "login": {
+    "title": "Connexion",
+    "soon": "L’espace client n’est pas encore ouvert.",
+    "includes": "Vous y retrouverez :",
+    "items": [
+      "vos rapports de visite, avec photos",
+      "le suivi de vos clés",
+      "vos devis et vos factures"
+    ],
+    "contact": "Nous écrire"
+  },
+  "demo": "Mode démonstration : rien n’a été envoyé ni enregistré.",
+  "legal": {
+    "mentions": "Mentions légales",
+    "cgv": "Conditions générales",
+    "confidentialite": "Politique de confidentialité",
+    "note": "",
+    "back": "Retour à l’accueil",
+    "contents": "Sommaire"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n’existe pas ou a été déplacée."
+  }
+}

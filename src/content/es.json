@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "title": "Cuidado de segundas residencias en Orleans — Mata Living",
+    "description": "Cuidamos de su segunda residencia en Orleans y su área metropolitana: visitas regulares, mantenimiento, gestión de llaves e informes con fotos."
+  },
+  "brand": {
+    "tagline": "Presencia y residencias"
+  },
+  "nav": {
+    "services": "Servicios",
+    "process": "Cómo funciona",
+    "plans": "Planes",
+    "contact": "Contacto",
+    "login": "Iniciar sesión",
+    "requestAccount": "Solicitar una cuenta",
+    "language": "Idioma",
+    "skip": "Ir al contenido",
+    "menu": "Menú"
+  },
+  "hero": {
+    "eyebrow": "Cuidado de segundas residencias en Orleans",
+    "title": "Su patrimonio,",
+    "lead": "Cuidamos de su segunda residencia en su ausencia: visitas, mantenimiento, gestión de llaves. Después de cada visita, puede consultar un informe con fotos.",
+    "seePlans": "Ver nuestros planes",
+    "titleAccent": "nuestra presencia."
+  },
+  "report": {
+    "title": "Informe de visita",
+    "example": "Ejemplo",
+    "checks": [
+      {
+        "label": "Ventilación",
+        "result": "Hecha"
+      },
+      {
+        "label": "Equipos",
+        "result": "Revisados"
+      },
+      {
+        "label": "Fugas, humedad",
+        "result": "Sin novedad"
+      },
+      {
+        "label": "Persianas y cerraduras",
+        "result": "Revisadas"
+      }
+    ],
+    "keysLabel": "Llaves",
+    "keys": "En poder de Mata Living",
+    "photos": "4 fotos adjuntas",
+    "seeFull": "Ver un ejemplo completo",
+    "full": {
+      "title": "Ejemplo de informe de visita",
+      "lead": "Esto es lo que consulta en su espacio después de una visita. La vivienda y las observaciones son ficticias.",
+      "property": {
+        "label": "Vivienda",
+        "value": "Casa en Orleans"
+      },
+      "service": {
+        "label": "Servicio",
+        "value": "Visita regular"
+      },
+      "date": "Fecha",
+      "time": {
+        "label": "Horario",
+        "value": "De 9:00 a 9:45"
+      },
+      "summaryTitle": "En resumen",
+      "summary": "La vivienda está en buen estado. Un punto por resolver: una persiana del salón cierra mal.",
+      "checksTitle": "Lo que hemos revisado",
+      "details": [
+        "Todas las habitaciones, durante 30 minutos.",
+        "Calefacción, frigorífico y calentador en marcha.",
+        "Cocina, baño y sótano secos.",
+        "Cerraduras en buen estado. Una persiana del salón cierra mal."
+      ],
+      "followTitle": "Lo que le proponemos",
+      "follow": "Una bisagra de la persiana está gastada. Podemos encargarnos de que la cambien. Usted recibe un presupuesto y nada se hace sin su acuerdo.",
+      "keysTitle": "Sus llaves",
+      "keysText": "Un juego, en poder de Mata Living. Ninguna entrega durante esta visita.",
+      "photosTitle": "Fotos",
+      "captions": [
+        "Salón, después de ventilar",
+        "Comedor, sin rastro de humedad",
+        "Techo y ventana, sin filtraciones",
+        "Ventana del lado del jardín"
+      ],
+      "nextTitle": "Recibir estos informes",
+      "next": "Solicite una cuenta y añada su vivienda."
+    }
+  },
+  "overview": {
+    "eyebrow": "Presentación",
+    "title": "Para segundas residencias que no se alquilan.",
+    "p1": "Visitamos su vivienda con regularidad, según el plan elegido, por un precio mensual fijo. Lo demás lo solicita a la carta, cuando lo necesite.",
+    "p2": "¿Alquila su vivienda? Nuestros planes no cubren las viviendas alquiladas: su gestión pasa directamente por Airbnb."
+  },
+  "guarantees": {
+    "eyebrow": "Su seguimiento",
+    "title": "Saber qué pasa en su casa, incluso de lejos.",
+    "items": [
+      {
+        "title": "Un informe después de cada visita",
+        "text": "Lleva fecha y fotos, y puede consultarlo en su espacio de cliente. Usted sabe qué se hizo y cuándo."
+      },
+      {
+        "title": "Llaves registradas en cada entrega",
+        "text": "En cada entrega y cada devolución, registramos la fecha y la persona. Usted sabe en todo momento quién tiene sus llaves."
+      },
+      {
+        "title": "Nada sin su autorización",
+        "text": "Usted solicita una intervención y nosotros la confirmamos. Ningún presupuesto se ejecuta sin su aceptación. Recibe un recordatorio 48 h y 24 h antes de cada visita."
+      },
+      {
+        "title": "Códigos confidenciales",
+        "text": "Códigos, llaves, alarmas, instrucciones: solo usted y nosotros vemos esta información. Nunca la transmitimos a terceros sin su autorización."
+      }
+    ]
+  },
+  "banner": {
+    "line1": "Orleans y su área metropolitana.",
+    "line2": "Cuando usted no está, estamos nosotros."
+  },
+  "services": {
+    "eyebrow": "Nuestros servicios",
+    "title": "Lo que hacemos en su casa.",
+    "note": "Los planes Essentiel, Confort y Prestige incluyen 4 visitas regulares al mes por vivienda. El plan Ponctuelle no incluye ninguna. Todo servicio a la carta lleva un presupuesto previo.",
+    "families": {
+      "veiller": {
+        "title": "Velar por la vivienda",
+        "text": "Revisamos el estado general y los equipos, y le avisamos de lo que se deteriora en su ausencia."
+      },
+      "entretenir": {
+        "title": "Mantener y preparar",
+        "text": "Limpieza, ropa de casa, pequeñas reparaciones: usted llega a una vivienda limpia y lista para habitar."
+      },
+      "recevoir": {
+        "title": "Recibir y coordinar",
+        "text": "Abrimos en su lugar a repartidores y profesionales, y seguimos los trabajos hasta el final."
+      }
+    },
+    "names": {
+      "visite-reguliere": "Visita regular de la vivienda",
+      "visite-spontanee": "Visita no programada de la vivienda",
+      "etat-general": "Verificación del estado general",
+      "equipements": "Control de los equipos",
+      "aeration": "Ventilación y mantenimiento habitual",
+      "rapport": "Informe de visita con fotos",
+      "menage": "Limpieza y puesta a punto",
+      "preparation": "Preparación antes de la llegada",
+      "linge": "Gestión de la ropa de casa",
+      "maintenance": "Pequeñas reparaciones",
+      "cles": "Gestión y seguimiento de llaves",
+      "livraisons": "Recepción de entregas y proveedores",
+      "presence": "Presencia durante intervenciones técnicas",
+      "coordination": "Coordinación de servicios externos",
+      "travaux": "Seguimiento de obras e incidencias"
+    }
+  },
+  "process": {
+    "eyebrow": "Cómo funciona",
+    "title": "De la solicitud al informe.",
+    "steps": [
+      "Solicita una cuenta y añade sus viviendas.",
+      "Solicita un servicio y una franja horaria.",
+      "Acepta el presupuesto y confirmamos la franja horaria.",
+      "Recibe un recordatorio 48 h y 24 h antes de la intervención.",
+      "Consulta el informe con fotos y sus facturas."
+    ]
+  },
+  "plans": {
+    "eyebrow": "Nuestros planes",
+    "title": "Un precio según el número de viviendas.",
+    "lead": "Una suscripción mensual a precio fijo, reservada a segundas residencias no alquiladas.",
+    "howMany": "¿Cuántas viviendas?",
+    "homes": {
+      "one": "{n} vivienda",
+      "other": "{n} viviendas"
+    },
+    "orMore": "{homes} o más",
+    "upTo": {
+      "one": "Para {n} vivienda",
+      "other": "Hasta {n} viviendas"
+    },
+    "perMonth": "/mes",
+    "visits": {
+      "one": "{n} visita regular incluida al mes por vivienda",
+      "other": "{n} visitas regulares incluidas al mes por vivienda"
+    },
+    "recommended": "Recomendado para usted",
+    "choose": "Elegir este plan",
+    "noVisits": "Sin visitas incluidas: servicios a la carta, con presupuesto"
+  },
+  "form": {
+    "lastName": "Apellidos",
+    "firstName": "Nombre",
+    "email": "Correo electrónico",
+    "phone": "Número de teléfono",
+    "phoneOptional": "Teléfono (opcional)",
+    "message": "Mensaje",
+    "plan": "Plan elegido",
+    "notRented": "Confirmo que mi segunda residencia no se alquila.",
+    "send": "Enviar mi mensaje",
+    "sending": "Enviando…",
+    "errors": {
+      "required": "Este campo es obligatorio.",
+      "email": "Revise este correo electrónico. Ejemplo: nombre@ejemplo.es",
+      "tooShort": "Su mensaje es demasiado corto: escriba al menos 5 caracteres.",
+      "tooLong": "Este texto es demasiado largo. Acórtelo.",
+      "plan": "Elija un plan.",
+      "notRented": "Marque esta casilla para continuar: el servicio está reservado a segundas residencias no alquiladas.",
+      "server": "El envío ha fallado. Inténtelo de nuevo en un momento."
+    },
+    "fullName": "Nombre y apellidos"
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "title": "Hablemos de su vivienda.",
+    "privacy": "Sus datos se utilizan únicamente para responder a su solicitud.",
+    "success": "Mensaje enviado. Le responderemos lo antes posible.",
+    "direct": "¿Prefiere el correo electrónico? Escríbanos a"
+  },
+  "account": {
+    "title": "Solicitar una cuenta",
+    "lead": "Estudiamos cada solicitud antes de abrir una cuenta.",
+    "details": "Sus datos",
+    "submit": "Enviar mi solicitud",
+    "privacy": "Sus datos se utilizan únicamente para estudiar su solicitud y gestionar su cuenta.",
+    "success": "Solicitud enviada. Nos pondremos en contacto con usted después de estudiarla.",
+    "hasAccount": "Ya tengo una cuenta",
+    "nextTitle": "Y después",
+    "next": [
+      "Estudiamos su solicitud.",
+      "Recibe un identificador y un código provisional para iniciar sesión.",
+      "Añade su vivienda y solicita un primer servicio."
+    ]
+  },
+  "login": {
+    "title": "Iniciar sesión",
+    "soon": "El espacio de cliente aún no está abierto.",
+    "includes": "Allí encontrará:",
+    "items": [
+      "sus informes de visita, con fotos",
+      "el seguimiento de sus llaves",
+      "sus presupuestos y facturas"
+    ],
+    "contact": "Escribirnos"
+  },
+  "demo": "Modo de demostración: no se ha enviado ni guardado nada.",
+  "legal": {
+    "mentions": "Aviso legal",
+    "cgv": "Condiciones generales",
+    "confidentialite": "Política de privacidad",
+    "note": "Estos textos legales se publican en francés, el idioma del contrato. Pídanos una traducción si la necesita.",
+    "back": "Volver al inicio",
+    "contents": "Índice"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "Esta página no existe o se ha movido."
+  }
+}

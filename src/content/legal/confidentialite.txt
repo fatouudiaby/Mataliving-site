@@ -1,0 +1,51 @@
+Responsable du traitement
+[DÉNOMINATION SOCIALE], [adresse] — contact@mataliving.fr
+
+Données collectées
+• Demande de compte : nom, prénom, email, téléphone, formule souhaitée.
+• Compte : nom, prénom, email, téléphone, identifiant, formule souscrite.
+• Logements : adresse, caractéristiques, consignes d’accès, codes, contacts d’urgence, photographies.
+• Interventions : dates, prestations, rapports, photographies avant/après, remises et retours de clés.
+• Facturation : devis, factures, paiements.
+• Contact : les informations transmises via le formulaire de contact.
+Nous ne collectons aucune donnée sensible (santé, opinions, etc.) et aucune donnée bancaire n’est saisie sur le site.
+
+Données concernant d’autres personnes (locataires, voyageurs, proches)
+Pour assurer nos prestations, nous pouvons traiter quelques informations sur des personnes autres que nos clients : le contact d’urgence indiqué par le client, le nom de la personne à qui des clés sont remises ou qui les restitue (par exemple un locataire ou un voyageur), et, de façon accidentelle, des personnes ou objets personnels visibles sur une photographie d’intervention.
+Ces informations sont limitées au strict nécessaire, ne servent qu’à l’exécution de la prestation et ne sont jamais utilisées à d’autres fins. Pour ces données, Mata Living agit pour le compte du client propriétaire, qui reste responsable de l’information de ses locataires et voyageurs. Nos intervenants évitent de photographier les occupants et leurs effets personnels.
+Mata Living ne gère pas les réservations locatives : nous ne recevons ni les pièces d’identité, ni les coordonnées de paiement des voyageurs. Merci de ne pas en inscrire dans les consignes ou les notes.
+
+Finalités et bases légales
+• Étude des demandes de compte (mesures précontractuelles) et exécution du contrat : gestion du compte, des logements, des interventions et de la facturation.
+• Obligation légale : conservation des documents comptables.
+• Intérêt légitime : sécurité du service et réponse aux demandes de contact.
+Aucune décision automatisée n’est prise à votre égard, et vos données ne sont pas utilisées à des fins de prospection commerciale par des tiers.
+
+Destinataires
+Les données ne sont ni vendues ni cédées. Elles sont accessibles uniquement à Mata Living et, pour chaque intervention, à l’intervenant qui en a besoin. Elles sont traitées par nos sous-traitants techniques :
+• Supabase (base de données, fichiers et connexion), hébergement en Union européenne (Irlande) ;
+• GitHub (hébergement des pages du site, sans accès à vos données de compte) ;
+• Resend (envoi des emails : codes d’accès, rappels)[ ; Twilio (envoi des SMS)].
+Certains de ces prestataires sont des sociétés américaines. Lorsque des données peuvent être transférées hors de l’Union européenne, ce transfert est encadré par le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou par les clauses contractuelles types de la Commission européenne.
+
+Durées de conservation
+• Demandes de compte refusées : 6 mois après la réponse.
+• Compte et logements : pendant la durée de la relation contractuelle. À la clôture du compte, les logements, photographies, consignes, codes d’accès et coordonnées sont supprimés.
+• Remises et retours de clés, rapports d’intervention : pendant la durée du contrat, puis supprimés avec le compte.
+• Devis et factures : 10 ans, conformément aux obligations comptables (art. L123-22 du Code de commerce).
+• Messages de contact : 3 ans à compter du dernier échange, si aucun contrat n’est conclu.
+
+Sécurité
+Les accès sont protégés par mot de passe personnel, et chaque client ne voit que ses propres données. Les échanges avec le site sont chiffrés (HTTPS). Les codes d’accès et consignes de vos logements ne sont visibles que de vous et de Mata Living. Les photographies sont stockées dans un espace privé, accessible uniquement au client concerné et à Mata Living.
+
+Vos droits
+Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité, ainsi que du droit de définir des directives sur le sort de vos données après votre décès. Vous pouvez exercer ces droits à contact@mataliving.fr, ou demander la suppression de votre compte directement depuis votre profil. Nous vous répondons dans un délai d’un mois.
+Les locataires, voyageurs et autres personnes dont nous détenons des informations peuvent exercer les mêmes droits à la même adresse.
+Vous pouvez introduire une réclamation auprès de la CNIL : www.cnil.fr
+
+Cookies et stockage local
+Ce site ne dépose aucun cookie publicitaire ni de mesure d’audience, et n’utilise aucun service de suivi (pas de Google Analytics, pas de pixel publicitaire). Les polices de caractères sont hébergées sur le site lui-même.
+Il conserve uniquement, dans votre navigateur : un jeton de connexion, strictement nécessaire au fonctionnement de votre espace client ; la langue que vous avez choisie ; et, le temps de votre visite, un indicateur évitant de rejouer l’animation d’ouverture. Ces éléments sont strictement nécessaires ou demandés par vous : ils ne requièrent pas de consentement préalable, et c’est pourquoi aucun bandeau cookies ne s’affiche.
+
+Mise à jour
+Dernière mise à jour de cette politique : décembre 2026.

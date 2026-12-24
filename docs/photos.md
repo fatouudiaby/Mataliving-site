@@ -4,7 +4,7 @@ Les six visuels actuels sont des textures que j'ai fabriquées dans votre palett
 Ils tiennent la page, mais une vraie photographie fera toujours mieux.
 
 **Pour les remplacer, vous n'avez rien à coder.** Vous déposez votre photo dans le
-dossier `assets`, en lui donnant exactement le nom du fichier à remplacer. Le site
+dossier `public/images`, en lui donnant exactement le nom du fichier à remplacer. Le site
 la prend en compte au prochain dépôt sur Netlify.
 
 | Fichier à remplacer | Où il s'affiche | Ce qu'il faut photographier | Format conseillé |
