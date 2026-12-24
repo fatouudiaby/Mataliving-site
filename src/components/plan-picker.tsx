@@ -20,11 +20,21 @@ export function PlanPicker({ locale, plans, t }: Props) {
 
   return (
     <>
-      <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-1">
-        <label htmlFor="homes">{t.howMany}</label>
+      <div className="mt-12 grid items-end gap-x-12 gap-y-4 sm:mt-16 lg:grid-cols-2">
+        <div>
+          <label htmlFor="homes" className="text-muted">
+            {t.howMany}
+          </label>
+          <output
+            htmlFor="homes"
+            className="mt-1 block font-serif text-5xl leading-none lining-nums sm:text-6xl"
+          >
+            {label}
+          </output>
+        </div>
         <input
           id="homes"
-          className="h-11 w-full max-w-72 cursor-pointer accent-olive-700"
+          className="slider"
           type="range"
           min={1}
           max={MOST}
@@ -32,42 +42,43 @@ export function PlanPicker({ locale, plans, t }: Props) {
           aria-valuetext={label}
           onChange={(e) => setHomes(Number(e.target.value))}
         />
-        <output htmlFor="homes" className="font-semibold">
-          {label}
-        </output>
       </div>
-      <ul className="mt-6 grid pt-px pl-px sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-10 border-t border-ink">
         {plans.map((plan) => {
           const recommended = plan.maxHomes === best;
           return (
             <li
               key={plan.id}
-              data-recommended={recommended || undefined}
-              className="-mt-px -ml-px flex flex-col border border-line bg-paper p-6 transition-colors data-recommended:bg-mist"
+              className="grid grid-cols-2 items-center gap-x-6 gap-y-5 border-b border-line py-7 lg:grid-cols-[1.1fr_1.6fr_0.9fr_auto] lg:py-8"
             >
-              <h3 className="text-3xl">{plan.name}</h3>
-              <p className="min-h-6 text-sm font-semibold text-olive-700">
-                {recommended && t.recommended}
-              </p>
-              <p className="mt-4 font-serif text-5xl leading-none">
+              <div>
+                <h3 className="text-4xl leading-none sm:text-5xl">{plan.name}</h3>
+                {recommended && (
+                  <p className="mt-2 text-sm font-semibold text-olive-700">{t.recommended}</p>
+                )}
+              </div>
+              <p className="text-right font-serif text-4xl lining-nums leading-none whitespace-nowrap sm:text-5xl lg:order-3">
                 {euros(locale, plan.pricePerMonth)}
                 <span className="font-sans text-sm text-muted">{t.perMonth}</span>
               </p>
-              <p className="mt-5 text-sm">{plural(locale, plan.maxHomes, t.upTo)}</p>
-              <p className="mt-2 text-sm text-muted">
-                {plan.visitsIncluded > 0
-                  ? plural(locale, plan.visitsIncluded, t.visits)
-                  : t.noVisits}
-              </p>
-              <div className="mt-auto pt-6">
-                <Link
-                  className={button(recommended ? "primary" : "outline", "w-full")}
-                  href={`/${locale}/demande-de-compte?formule=${plan.id}`}
-                  aria-label={`${t.choose} (${plan.name})`}
-                >
-                  {t.choose}
-                </Link>
+              <div className="col-span-2 leading-relaxed lg:order-2 lg:col-span-1">
+                <p>{plural(locale, plan.maxHomes, t.upTo)}</p>
+                <p className="text-balance text-muted">
+                  {plan.visitsIncluded > 0
+                    ? plural(locale, plan.visitsIncluded, t.visits)
+                    : t.noVisits}
+                </p>
               </div>
+              <Link
+                className={button(
+                  recommended ? "primary" : "outline",
+                  "col-span-2 lg:order-4 lg:col-span-1",
+                )}
+                href={`/${locale}/demande-de-compte?formule=${plan.id}`}
+                aria-label={`${t.choose} (${plan.name})`}
+              >
+                {t.choose}
+              </Link>
             </li>
           );
         })}

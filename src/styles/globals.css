@@ -77,3 +77,20 @@
     }
   }
 }
+
+/* Curseur : les pseudo-éléments diffèrent selon le navigateur et ne se regroupent pas. */
+@utility slider {
+  @apply h-12 w-full cursor-pointer appearance-none bg-transparent;
+  &::-webkit-slider-runnable-track {
+    @apply h-1 rounded-full bg-sage;
+  }
+  &::-moz-range-track {
+    @apply h-1 rounded-full bg-sage;
+  }
+  &::-webkit-slider-thumb {
+    @apply -mt-3.5 size-8 appearance-none rounded-full border-4 border-cream bg-olive-700;
+  }
+  &::-moz-range-thumb {
+    @apply size-6 rounded-full border-4 border-cream bg-olive-700;
+  }
+}
