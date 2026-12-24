@@ -13,7 +13,7 @@ import { VisitReport } from "@/components/visit-report";
 import { getPlans, serviceFamilies } from "@/data/catalog";
 import { getDictionary } from "@/i18n";
 import { isLocale } from "@/i18n/config";
-import { alternates } from "../site";
+import { alternates, contactEmail } from "../site";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -180,6 +180,15 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <Container className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <SectionHeading eyebrow={t.contact.eyebrow} title={t.contact.title} />
+              <p className="mt-4 leading-relaxed text-muted">
+                {t.contact.direct}{" "}
+                <a
+                  className="text-ink underline underline-offset-4"
+                  href={`mailto:${contactEmail}`}
+                >
+                  {contactEmail}
+                </a>
+              </p>
             </div>
             <div className="lg:col-span-7">
               <ContactForm

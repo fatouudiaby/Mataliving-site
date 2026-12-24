@@ -217,7 +217,8 @@
     "eyebrow": "Contact",
     "title": "Parlons de votre logement.",
     "privacy": "Vos données servent uniquement à répondre à votre demande.",
-    "success": "Message envoyé. Nous vous répondrons dès que possible."
+    "success": "Message envoyé. Nous vous répondrons dès que possible.",
+    "direct": "Vous préférez l’email ? Écrivez-nous à"
   },
   "account": {
     "title": "Demander un compte",

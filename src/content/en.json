@@ -217,7 +217,8 @@
     "eyebrow": "Contact",
     "title": "Let’s talk about your property.",
     "privacy": "Your details are used only to answer your enquiry.",
-    "success": "Message sent. We will reply as soon as we can."
+    "success": "Message sent. We will reply as soon as we can.",
+    "direct": "Prefer email? Write to us at"
   },
   "account": {
     "title": "Request an account",
