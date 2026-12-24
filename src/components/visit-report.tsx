@@ -13,7 +13,7 @@ export function VisitReport({ locale, t }: { locale: Locale; t: Dictionary["repo
   }).format(EXAMPLE_VISIT);
 
   return (
-    <figure className="animate-arrive bg-paper p-6 text-ink shadow-xl shadow-olive-900/25">
+    <figure className="animate-arrive rounded-2xl bg-paper p-5 text-ink sm:p-6">
       <figcaption className="flex items-baseline justify-between gap-4">
         <span className="font-serif text-2xl leading-none">{t.title}</span>
         <span className="text-xs text-muted">{t.example}</span>
@@ -44,7 +44,7 @@ export function VisitReport({ locale, t }: { locale: Locale; t: Dictionary["repo
           <span className="text-right font-semibold">{t.keys}</span>
         </li>
       </ul>
-      <div className="mt-1 -mb-3 flex items-center justify-between gap-4 text-sm">
+      <div className="mt-1 -mb-3 flex flex-wrap items-center justify-between gap-x-4 text-sm">
         <span className="text-muted">{t.photos}</span>
         <Link className="py-3 underline underline-offset-4" href={`/${locale}/exemple-de-rapport`}>
           {t.seeFull}

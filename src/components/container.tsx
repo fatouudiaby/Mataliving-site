@@ -22,9 +22,9 @@ type HeadingProps = { eyebrow: string; title: string; lead?: string; onOlive?: b
 
 /** Début de section, toujours dans le même ordre : surtitre, titre, introduction. */
 export const SectionHeading = ({ eyebrow, title, lead, onOlive }: HeadingProps) => (
-  <div className="max-w-2xl">
+  <div className="max-w-3xl">
     <Eyebrow onOlive={onOlive}>{eyebrow}</Eyebrow>
-    <h2 className="mt-3 text-4xl leading-[1.12] sm:text-[2.75rem]">{title}</h2>
-    {lead && <p className="mt-4 leading-relaxed text-muted">{lead}</p>}
+    <h2 className="mt-4 text-[2.75rem] leading-none tracking-[-0.01em] sm:text-6xl">{title}</h2>
+    {lead && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{lead}</p>}
   </div>
 );
