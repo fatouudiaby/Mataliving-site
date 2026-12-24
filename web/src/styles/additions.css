@@ -1,0 +1,162 @@
+/* Compléments propres à la version Next.js. L'identité visuelle est dans site.css. */
+
+.top-in {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.brand,
+.btn {
+  text-decoration: none;
+}
+.btn {
+  display: inline-block;
+  text-align: center;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+:focus-visible {
+  outline: 2px solid var(--go);
+  outline-offset: 3px;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 12px;
+  top: 12px;
+  z-index: 70;
+  padding: 8px 12px;
+  background: var(--pa);
+}
+section[id] {
+  scroll-margin-top: 58px;
+}
+.muted {
+  color: var(--mut);
+}
+.narrow {
+  max-width: 700px;
+}
+.note {
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+/* Photos servies par next/image */
+.vis {
+  background-image: none;
+}
+.vis::before,
+.vis::after {
+  z-index: 1;
+}
+.vis img.cover {
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  transform: none;
+  object-fit: cover;
+}
+.vis img.logo {
+  z-index: 2;
+}
+.card.fam .ph {
+  position: relative;
+  margin: 0;
+}
+.card.fam .ph img {
+  object-fit: cover;
+}
+.card.promise {
+  padding: 22px;
+}
+.card.promise p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.band .eb {
+  color: #e8d9b8;
+}
+.band h2 {
+  font-size: 40px;
+  margin: 6px 0 18px;
+}
+ol.flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.flow .card p {
+  font-size: 15px;
+}
+.price small {
+  font-size: 13px;
+}
+.card.pl {
+  display: flex;
+  flex-direction: column;
+}
+.card.pl .choose {
+  margin-top: auto;
+}
+.card.pl p:last-of-type {
+  margin-bottom: 14px;
+}
+
+.form {
+  max-width: 520px;
+}
+.form .btn {
+  margin-top: 16px;
+}
+.fine {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--mut);
+}
+.err {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--rd);
+}
+[aria-invalid="true"] {
+  border-color: var(--rd);
+}
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 14px;
+}
+.check input {
+  width: auto;
+  margin-top: 2px;
+}
+
+.page {
+  min-height: 70vh;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.page h1 {
+  font-size: clamp(32px, 5vw, 44px);
+  margin: 0 0 18px;
+}
+.legal {
+  max-width: 780px;
+  white-space: pre-line;
+}
+.legal-note {
+  max-width: 780px;
+  margin: 0 0 12px;
+  border-color: var(--go);
+  font-size: 13px;
+}
