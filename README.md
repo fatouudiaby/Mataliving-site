@@ -42,3 +42,7 @@ Une clé oubliée dans une langue fait échouer le build : le site en ligne n'es
   alors être supprimé.
 
 Les règles de facturation à reprendre sont dans [docs/regles-metier.md](docs/regles-metier.md).
+
+## Vérifier avant de publier
+
+`npm run lint`, `npm test` (règles de facturation, dans `src/billing/`) et `npm run build`.
