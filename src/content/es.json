@@ -18,10 +18,11 @@
     "menu": "Menú"
   },
   "hero": {
+    "eyebrow": "Gestión de segundas residencias",
     "title": "Su patrimonio,",
     "lead": "Visitas, mantenimiento, llaves, informes con fotos: cuidamos de su segunda residencia en su ausencia.",
     "seePlans": "Ver nuestros planes",
-    "titleEnd": "nuestra presencia."
+    "titleAccent": "nuestra presencia."
   },
   "report": {
     "title": "Informe de visita",
@@ -49,11 +50,13 @@
     "photos": "6 fotos adjuntas"
   },
   "overview": {
+    "eyebrow": "Presentación",
     "title": "Un servicio de conserjería, elegante y riguroso.",
     "p1": "Mata Living cuida de las segundas residencias de propietarios que no las alquilan. Una suscripción mensual fija, visitas regulares según el plan y servicios a la carta cuando los necesite.",
     "p2": "¿Alquila su vivienda? Este sitio no está destinado a viviendas alquiladas: su gestión pasa directamente por Airbnb."
   },
   "guarantees": {
+    "eyebrow": "Lo que se le garantiza",
     "title": "Entregar las llaves y dejar de pensar en ello.",
     "items": [
       {
@@ -79,6 +82,7 @@
     "line2": "Cuidamos de sus viviendas como de las nuestras."
   },
   "services": {
+    "eyebrow": "Nuestros servicios",
     "title": "Atención a cada detalle.",
     "note": "Los planes Essentiel, Confort y Prestige incluyen 4 visitas regulares al mes y por vivienda; el plan Ponctuelle no incluye ninguna. El resto se solicita a la carta, con un presupuesto antes de cualquier intervención.",
     "families": {
@@ -114,6 +118,7 @@
     }
   },
   "process": {
+    "eyebrow": "Cómo funciona",
     "title": "Un seguimiento transparente.",
     "steps": [
       "Cree su cuenta y sus viviendas",
@@ -124,6 +129,7 @@
     ]
   },
   "plans": {
+    "eyebrow": "Nuestros planes",
     "title": "Planes",
     "lead": "Un precio fijo al mes. Reservado a segundas residencias no alquiladas.",
     "howMany": "¿Cuántas viviendas?",
@@ -166,6 +172,7 @@
     }
   },
   "contact": {
+    "eyebrow": "Contacto",
     "title": "Hablemos de su vivienda.",
     "privacy": "Sus datos se utilizan únicamente para responder a su solicitud.",
     "success": "Mensaje enviado. Le responderemos pronto."

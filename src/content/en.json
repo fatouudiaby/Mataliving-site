@@ -18,10 +18,11 @@
     "menu": "Menu"
   },
   "hero": {
+    "eyebrow": "Second-home care",
     "title": "Your property,",
     "lead": "Visits, upkeep, keys, photo reports: we look after your second home while you are away.",
     "seePlans": "See our plans",
-    "titleEnd": "our presence."
+    "titleAccent": "our presence."
   },
   "report": {
     "title": "Visit report",
@@ -49,11 +50,13 @@
     "photos": "6 photos attached"
   },
   "overview": {
+    "eyebrow": "Overview",
     "title": "A presence service, elegant and rigorous.",
     "p1": "Mata Living looks after second homes for owners who do not rent them out. A fixed monthly subscription, regular visits depending on the plan, and additional services whenever you need them.",
     "p2": "Do you rent out your property? This site is not for rented properties: they are managed directly through Airbnb."
   },
   "guarantees": {
+    "eyebrow": "What you are guaranteed",
     "title": "Hand over your keys, and stop thinking about them.",
     "items": [
       {
@@ -79,6 +82,7 @@
     "line2": "We look after your properties as if they were our own."
   },
   "services": {
+    "eyebrow": "Our services",
     "title": "Attention to every detail.",
     "note": "The Essentiel, Confort and Prestige plans include 4 regular visits per month and per property; the Ponctuelle plan includes none. Everything else is requested as you need it, with a quote before any work begins.",
     "families": {
@@ -114,6 +118,7 @@
     }
   },
   "process": {
+    "eyebrow": "How it works",
     "title": "Transparent reporting.",
     "steps": [
       "Create your account and your properties",
@@ -124,6 +129,7 @@
     ]
   },
   "plans": {
+    "eyebrow": "Our plans",
     "title": "Plans",
     "lead": "One fixed price per month. For second homes that are not rented out.",
     "howMany": "How many properties?",
@@ -166,6 +172,7 @@
     }
   },
   "contact": {
+    "eyebrow": "Contact",
     "title": "Let’s talk about your property.",
     "privacy": "Your details are used only to answer your enquiry.",
     "success": "Message sent. We will get back to you shortly."

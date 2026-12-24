@@ -43,7 +43,7 @@ export function PlanPicker({ locale, plans, t }: Props) {
             <li
               key={plan.id}
               data-recommended={recommended || undefined}
-              className="-mt-px -ml-px flex flex-col border border-line p-6 transition-colors data-recommended:bg-mist"
+              className="-mt-px -ml-px flex flex-col border border-line bg-paper p-6 transition-colors data-recommended:bg-mist"
             >
               <h3 className="text-3xl">{plan.name}</h3>
               <p className="min-h-6 text-sm font-semibold text-olive-700">

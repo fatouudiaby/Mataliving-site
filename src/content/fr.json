@@ -18,10 +18,11 @@
     "menu": "Menu"
   },
   "hero": {
+    "eyebrow": "Gestion de résidences secondaires",
     "title": "Votre patrimoine,",
     "lead": "Visites, entretien, clés, rapports photos : nous veillons sur votre résidence secondaire en votre absence.",
     "seePlans": "Voir nos formules",
-    "titleEnd": "notre présence."
+    "titleAccent": "notre présence."
   },
   "report": {
     "title": "Compte rendu de passage",
@@ -49,11 +50,13 @@
     "photos": "6 photos jointes"
   },
   "overview": {
+    "eyebrow": "Présentation",
     "title": "Une conciergerie de présence, élégante et rigoureuse.",
     "p1": "Mata Living veille sur les résidences secondaires de propriétaires qui ne les louent pas. Un abonnement mensuel fixe, des visites régulières selon la formule, et des prestations à la carte quand vous en avez besoin.",
     "p2": "Vous louez votre logement ? Ce site ne s’adresse pas aux logements loués : leur gestion passe directement par Airbnb."
   },
   "guarantees": {
+    "eyebrow": "Ce qui vous est garanti",
     "title": "Confier ses clés, sans y penser.",
     "items": [
       {
@@ -79,6 +82,7 @@
     "line2": "Nous veillons sur vos logements comme sur les nôtres."
   },
   "services": {
+    "eyebrow": "Nos prestations",
     "title": "Une attention à chaque détail.",
     "note": "Les formules Essentiel, Confort et Prestige comprennent 4 visites régulières par mois et par logement ; la formule Ponctuelle n’en comprend aucune. Le reste se demande à la carte, avec un devis avant toute intervention.",
     "families": {
@@ -114,6 +118,7 @@
     }
   },
   "process": {
+    "eyebrow": "Fonctionnement",
     "title": "Un suivi transparent.",
     "steps": [
       "Créez votre compte et vos logements",
@@ -124,6 +129,7 @@
     ]
   },
   "plans": {
+    "eyebrow": "Nos formules",
     "title": "Abonnements",
     "lead": "Un prix fixe par mois. Réservé aux résidences secondaires non louées.",
     "howMany": "Combien de logements ?",
@@ -166,6 +172,7 @@
     }
   },
   "contact": {
+    "eyebrow": "Contact",
     "title": "Parlons de votre logement.",
     "privacy": "Vos données servent uniquement à répondre à votre demande.",
     "success": "Message envoyé. Nous vous répondrons rapidement."
