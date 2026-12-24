@@ -1,6 +1,11 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import type { FormState } from "@/app/actions";
 import type { Dictionary } from "@/i18n";
+
+/*
+ * Champs de formulaire, d'après les composants Field, Input et Checkbox de shadcn/ui, aux
+ * couleurs de la marque. Les contrôles restent ceux du navigateur : aucune dépendance.
+ */
 
 /** Valeur déjà saisie et message d'erreur d'un champ, d'après la réponse du serveur. */
 export function fieldState(state: FormState, t: Dictionary["form"], name: string) {
@@ -11,9 +16,11 @@ export function fieldState(state: FormState, t: Dictionary["form"], name: string
   };
 }
 
-export const labelClass = "mb-1.5 block text-sm font-semibold";
-export const controlClass =
-  "block min-h-11 w-full rounded-lg border border-muted/60 bg-white px-3 py-2.5 aria-invalid:border-danger";
+const surface = "border border-muted/70 bg-white shadow-xs transition-[border-color,box-shadow]";
+const focus =
+  "focus-visible:border-olive-700 focus-visible:ring-3 focus-visible:ring-olive-700/20 focus-visible:outline-none";
+const invalid = "aria-invalid:border-danger aria-invalid:ring-danger/20";
+const control = `block min-h-12 w-full rounded-xl px-3.5 py-2.5 ${surface} ${focus} ${invalid}`;
 
 type Common = { label: string; name: string; error?: string };
 
@@ -24,33 +31,100 @@ const link = (name: string, error?: string) => ({
   "aria-describedby": error ? `champ-${name}-erreur` : undefined,
 });
 
-export function TextField({ label, error, ...props }: Common & ComponentProps<"input">) {
+function Field({ label, name, error, children }: Common & { children: ReactNode }) {
   return (
-    <div>
-      <label className={labelClass} htmlFor={`champ-${props.name}`}>
+    <div className="space-y-2">
+      <label className="block text-sm font-semibold" htmlFor={`champ-${name}`}>
         {label}
       </label>
-      <input className={controlClass} {...props} {...link(props.name, error)} />
-      <FieldError name={props.name} text={error} />
+      {children}
+      <FieldError name={name} text={error} />
     </div>
   );
 }
 
-export function TextArea({ label, error, ...props }: Common & ComponentProps<"textarea">) {
-  return (
-    <div>
-      <label className={labelClass} htmlFor={`champ-${props.name}`}>
-        {label}
-      </label>
-      <textarea className={controlClass} {...props} {...link(props.name, error)} />
-      <FieldError name={props.name} text={error} />
-    </div>
-  );
-}
+export const TextField = ({ label, error, ...props }: Common & ComponentProps<"input">) => (
+  <Field label={label} name={props.name} error={error}>
+    <input className={control} {...props} {...link(props.name, error)} />
+  </Field>
+);
 
-export const FieldError = ({ name, text }: { name: string; text?: string }) =>
+export const TextArea = ({ label, error, ...props }: Common & ComponentProps<"textarea">) => (
+  <Field label={label} name={props.name} error={error}>
+    <textarea className={control} {...props} {...link(props.name, error)} />
+  </Field>
+);
+
+export const CheckboxField = ({ label, error, ...props }: Common & ComponentProps<"input">) => (
+  <div className="space-y-2">
+    <label className="flex min-h-11 items-start gap-3 py-2.5 text-sm leading-6">
+      <input
+        className="mt-0.5 size-5 shrink-0 accent-olive-700"
+        type="checkbox"
+        {...props}
+        {...link(props.name, error)}
+      />
+      {label}
+    </label>
+    <FieldError name={props.name} text={error} />
+  </div>
+);
+
+/** Champs qui vont ensemble, sous un même titre. */
+export const FieldSet = ({ legend, children }: { legend: string; children: ReactNode }) => (
+  <fieldset>
+    <legend className="mb-5 font-serif text-2xl leading-none">{legend}</legend>
+    <div className="space-y-5">{children}</div>
+  </fieldset>
+);
+
+type Choice = { value: string; title: string; details: string[]; aside: string };
+type ChoiceListProps = {
+  name: string;
+  choices: Choice[];
+  defaultValue?: string;
+  error?: string;
+};
+
+/** Choix unique dont toutes les options sont visibles, dans un seul cadre. */
+export const ChoiceList = ({ name, choices, defaultValue, error }: ChoiceListProps) => (
+  <div className="space-y-2">
+    <div className="divide-y divide-ink/10 overflow-hidden rounded-xl border border-ink/20 bg-white shadow-xs">
+      {choices.map(({ value, title, details, aside }) => (
+        <label
+          key={value}
+          className="flex cursor-pointer items-start gap-3 px-4 py-3.5 -outline-offset-2 transition-colors hover:bg-cream/60 has-checked:bg-mist has-focus-visible:outline-2 has-focus-visible:outline-olive-700"
+        >
+          <input
+            className="mt-0.5 size-5 shrink-0 accent-olive-700 outline-none"
+            type="radio"
+            name={name}
+            value={value}
+            defaultChecked={value === defaultValue}
+            aria-describedby={error ? `champ-${name}-erreur` : undefined}
+            required
+          />
+          <span className="grow">
+            <span className="flex justify-between gap-3 font-semibold">
+              <span>{title}</span>
+              <span className="tabular-nums">{aside}</span>
+            </span>
+            {details.map((detail) => (
+              <span key={detail} className="mt-1 block text-sm text-muted">
+                {detail}
+              </span>
+            ))}
+          </span>
+        </label>
+      ))}
+    </div>
+    <FieldError name={name} text={error} />
+  </div>
+);
+
+const FieldError = ({ name, text }: { name: string; text?: string }) =>
   text ? (
-    <p className="mt-1.5 text-sm text-danger" id={`champ-${name}-erreur`}>
+    <p className="text-sm text-danger" id={`champ-${name}-erreur`}>
       {text}
     </p>
   ) : null;
@@ -62,7 +136,7 @@ export const FormError = ({ text }: { text: string }) => (
 );
 
 export const FormDone = ({ text }: { text: string }) => (
-  <p className="border-l-2 border-olive-700 bg-mist p-5" role="status">
+  <p className="max-w-xl rounded-xl bg-mist p-5" role="status">
     {text}
   </p>
 );

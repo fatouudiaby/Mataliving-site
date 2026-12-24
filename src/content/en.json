@@ -223,6 +223,7 @@
   "account": {
     "title": "Request an account",
     "lead": "We review every request before opening an account.",
+    "details": "Your details",
     "submit": "Send my request",
     "privacy": "Your details are used only to review your request and manage your account.",
     "success": "Request sent. We will contact you once we have reviewed it.",

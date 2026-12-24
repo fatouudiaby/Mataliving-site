@@ -21,19 +21,21 @@ export function ContactForm({ locale, t }: Props) {
     return <FormDone text={state.status === "sent" ? t.contact.success : t.demo} />;
   }
   return (
-    <form className="space-y-5" action={action}>
+    <form className="max-w-xl space-y-5" action={action}>
       <TextField label={t.form.fullName} {...field("name")} autoComplete="name" required />
-      <TextField
-        label={t.form.email}
-        {...field("email")}
-        type="email"
-        autoComplete="email"
-        required
-      />
-      <TextField label={t.form.phoneOptional} {...field("phone")} type="tel" autoComplete="tel" />
+      <div className="grid gap-5 sm:grid-cols-2">
+        <TextField
+          label={t.form.email}
+          {...field("email")}
+          type="email"
+          autoComplete="email"
+          required
+        />
+        <TextField label={t.form.phoneOptional} {...field("phone")} type="tel" autoComplete="tel" />
+      </div>
       <TextArea label={t.form.message} {...field("body")} rows={5} minLength={5} required />
       {state.status === "failed" && <FormError text={t.form.errors.server} />}
-      <button className={button("primary", "w-full sm:w-auto")} disabled={pending}>
+      <button className={button("primary", "w-full")} disabled={pending}>
         {pending ? t.form.sending : t.form.send}
       </button>
       <p className="text-sm text-muted">

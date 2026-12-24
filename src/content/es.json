@@ -223,6 +223,7 @@
   "account": {
     "title": "Solicitar una cuenta",
     "lead": "Estudiamos cada solicitud antes de abrir una cuenta.",
+    "details": "Sus datos",
     "submit": "Enviar mi solicitud",
     "privacy": "Sus datos se utilizan únicamente para estudiar su solicitud y gestionar su cuenta.",
     "success": "Solicitud enviada. Nos pondremos en contacto con usted después de estudiarla.",

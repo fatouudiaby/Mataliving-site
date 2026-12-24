@@ -223,6 +223,7 @@
   "account": {
     "title": "Demander un compte",
     "lead": "Nous étudions chaque demande avant d’ouvrir un compte.",
+    "details": "Vos coordonnées",
     "submit": "Envoyer ma demande",
     "privacy": "Vos données servent uniquement à étudier votre demande et à gérer votre compte.",
     "success": "Demande envoyée. Nous vous recontacterons après l’avoir étudiée.",
