@@ -1,0 +1,10 @@
+# Agents et skills (outils locaux, propres à chaque poste)
+.claude/
+.agents/
+.codex/
+.cursor/
+.mcp.json
+skills-lock.json
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
