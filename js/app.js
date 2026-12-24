@@ -4451,18 +4451,24 @@ ${inp("rate", "Taux de commission (%)", "", "number", 'required min=0 step=0.01 
     toast("Mot de passe enregistré");
   },
   async sbp(f) {
+    if (f.pw && f.pw.length < 8) return toast("Mot de passe : 8 caractères minimum");
     let [a, ...b] = f.name.trim().split(" ");
     let r = await api("/rest/v1/profiles?id=eq." + S.me.id, {
       m: "PATCH",
       b: { first_name: a, last_name: b.join(" "), phone: f.phone },
     });
-    if (f.pw) {
-      if (f.pw.length < 8) return toast("Mot de passe : 8 caractères minimum");
-      await api("/auth/v1/user", { m: "PUT", b: { password: f.pw } });
-    }
+    if (!r.ok) return toast("Erreur : " + ((r.j && r.j.message) || r.s));
     S.me.name = f.name.trim();
     S.me.phone = f.phone;
-    toast(r.ok ? "Profil enregistré" : "Erreur " + r.s);
+    if (f.pw) {
+      let q = await api("/auth/v1/user", { m: "PUT", b: { password: f.pw } });
+      if (!q.ok)
+        return toast(
+          "Profil enregistré, mais le mot de passe n’a pas été changé : " +
+            ((q.j && (q.j.msg || q.j.message)) || q.s),
+        );
+    }
+    toast("Profil enregistré");
   },
 });
 
