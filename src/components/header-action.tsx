@@ -11,7 +11,8 @@ const heroActionId = "demander-un-compte";
 
 /**
  * « Demander un compte » dans l'en-tête. Sur grand écran, il s'efface tant que le même bouton
- * est visible sur l'accueil ; sa place reste réservée pour que le menu ne bouge pas.
+ * est visible sur l'accueil ; sa place reste réservée, entre les onglets et
+ * la langue, pour que le menu ne bouge pas et que « Connexion » reste au bord droit.
  */
 export function HeaderAction({ locale, label }: { locale: Locale; label: string }) {
   const href = `/${locale}/demande-de-compte`;
@@ -42,9 +43,9 @@ export function HeaderAction({ locale, label }: { locale: Locale; label: string 
   return (
     <div
       ref={root}
-      className={`w-full transition-[opacity,visibility] duration-200 nav:w-auto ${state}`}
+      className={`w-full transition-[opacity,visibility] duration-200 nav:-order-1 nav:mr-3 nav:w-auto ${state}`}
     >
-      <Link className={button("lightOutline", "w-full")} href={href}>
+      <Link className={button("lightOutline", "w-full nav:min-h-11 nav:px-5")} href={href}>
         {label}
       </Link>
     </div>

@@ -27,7 +27,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
       >
         {t.nav.skip}
       </a>
-      <Container className="flex h-18 items-center justify-between">
+      <Container className="flex h-18 items-center justify-between nav:grid nav:grid-cols-[1fr_auto_1fr] nav:gap-x-6">
         <Link className="flex shrink-0 items-center gap-3 whitespace-nowrap" href={`/${locale}`}>
           <Image
             data-logo

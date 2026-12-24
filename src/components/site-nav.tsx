@@ -90,13 +90,13 @@ export function SiteNav({ menuLabel, links, children }: Props) {
       </button>
       <nav
         id="menu"
-        className={`${open ? "block" : "hidden -translate-y-2 opacity-0"} transition-[opacity,translate,display] transition-discrete duration-200 ease-out starting:-translate-y-2 starting:opacity-0 nav:translate-y-0 nav:opacity-100 nav:transition-none absolute inset-x-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto bg-olive-800 px-5 pb-8 sm:px-8 nav:static nav:flex nav:items-center nav:flex-1 nav:justify-between nav:overflow-visible nav:p-0 nav:pl-10`}
+        className={`${open ? "block" : "hidden -translate-y-2 opacity-0"} transition-[opacity,translate,display] transition-discrete duration-200 ease-out starting:-translate-y-2 starting:opacity-0 nav:translate-y-0 nav:opacity-100 nav:transition-none absolute inset-x-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto bg-olive-800 px-5 pb-8 sm:px-8 nav:static nav:col-span-2 nav:grid nav:grid-cols-subgrid nav:items-center nav:overflow-visible nav:p-0`}
         aria-label={menuLabel}
         onClick={(e) => {
           if ((e.target as Element).closest("a")) setOpen(false);
         }}
       >
-        <ul className="nav:flex nav:gap-7">
+        <ul className="nav:flex nav:gap-6">
           {links.map(({ id, href, label }) => (
             <li key={id}>
               <Link
@@ -109,7 +109,7 @@ export function SiteNav({ menuLabel, links, children }: Props) {
             </li>
           ))}
         </ul>
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 nav:mt-0 nav:flex-nowrap">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 nav:mt-0 nav:flex-nowrap nav:justify-end nav:gap-1">
           {children}
         </div>
       </nav>
