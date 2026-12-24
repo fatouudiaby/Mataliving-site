@@ -44,7 +44,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <div className="mt-7 grid gap-7 lg:mt-10 lg:grid-cols-2 lg:items-end">
               <p className="max-w-md text-lg leading-relaxed text-mist">{t.hero.lead}</p>
               <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-                <Link className={button("light")} href={`/${lang}/demande-de-compte`}>
+                <Link
+                  id="demander-un-compte"
+                  className={button("light")}
+                  href={`/${lang}/demande-de-compte`}
+                >
                   {t.nav.requestAccount}
                 </Link>
                 <a className={button("lightOutline")} href="#formules">

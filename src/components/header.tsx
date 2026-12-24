@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/i18n";
 import type { Locale } from "@/i18n/config";
-import { button } from "./button";
 import { Container } from "./container";
+import { HeaderAction } from "./header-action";
 import { LanguageSwitch } from "./language-switch";
 import { SiteNav } from "./site-nav";
 
@@ -52,12 +52,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
           >
             {t.nav.login}
           </Link>
-          <Link
-            className={button("lightOutline", "w-full nav:w-auto")}
-            href={`/${locale}/demande-de-compte`}
-          >
-            {t.nav.requestAccount}
-          </Link>
+          <HeaderAction locale={locale} label={t.nav.requestAccount} />
         </SiteNav>
       </Container>
     </header>
