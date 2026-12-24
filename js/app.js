@@ -1527,6 +1527,22 @@ const paidOf = (x) =>
     : x.st == "Payée"
       ? x.amt
       : 0;
+// Part d'une facture qui n'a pas encore fait l'objet d'un avoir (TTC).
+const avoirMax = (v) =>
+  Math.round(
+    (ttcOf(v) -
+      D.inv
+        .filter((x) => x.kind == "avoir" && x.parent == v.id)
+        .reduce((a, x) => a + ttcOf(x), 0)) *
+      100,
+  ) / 100;
+// Statut d'une facture selon le total encaissé.
+const invStatus = (v, sum) =>
+  sum >= ttcOf(v) - 0.005
+    ? "payee"
+    : +v.dep > 0 && sum < +v.dep - 0.005
+      ? "acompte_a_regler"
+      : "a_regler";
 const lineRow = (l) =>
   `<div class="lr" style="display:grid;grid-template-columns:1fr 60px 82px 34px;gap:6px;margin:6px 0;align-items:center"><input name="d" placeholder="Désignation" value="${E(l.d)}"><input name="q" type="number" min="0" step="0.01" value="${l.q}" placeholder="Qté"><input name="p" type="number" min="0" step="0.01" value="${l.p}" placeholder="Prix €"><button type="button" class="btn s r" onclick="this.parentNode.remove();A.tot()">✕</button></div>`;
 const isReg = (b) => /^visite r[ée]guli/i.test(G("svc", b.svc).name || "");
@@ -1940,9 +1956,6 @@ ${r == "owner" && b.st < 4 ? cmb("booking", b.id) : ""}${r == "admin" && b.st < 
           eur(paidOf(x)),
           tag(x.st),
           pb("inv", x.id) +
-            (ad && !["Payée", "Annulée"].includes(x.st) && !paidOf(x)
-              ? `<button class="btn s l" onclick="A.ei('${x.id}')">Modifier</button> `
-              : "") +
             (!ad && !["Payée", "Annulée"].includes(x.st) ? cmb("invoice", x.id) + " " : "") +
             (!["Payée", "Annulée"].includes(x.st)
               ? `<button class="btn s" onclick="A.pay('${x.id}')">${ad ? "Marquer payée" : "Payer"}</button> `
@@ -3338,7 +3351,8 @@ ${inp("rate", "Taux de commission (%)", "", "number", 'required min=0 step=0.01 
   },
   av(id) {
     let v = G("inv", id),
-      max = ttcOf(v);
+      max = avoirMax(v);
+    if (!(max > 0)) return toast("Cette facture est déjà entièrement couverte par des avoirs.");
     A.modal(
       `<h3>Émettre un avoir</h3><p style="font-size:13px;color:var(--mut)">Un avoir corrige une facture déjà émise sans la supprimer, comme l’exige la comptabilité. Il porte son propre numéro et référence la facture d’origine.</p><p style="font-size:13px"><b>${E(v.label)}</b> — ${eur(max)} TTC</p><form onsubmit="A.avs(event,'${id}')">${inp("amt", "Montant de l’avoir (€ TTC)", max.toFixed(2), "number", "required min=0.01 step=0.01 max=" + max)}${inp("reason", "Motif", "", "text", "required")}<br><button class="btn r">Émettre l’avoir</button></form>`,
     );
@@ -3348,7 +3362,7 @@ ${inp("rate", "Taux de commission (%)", "", "number", 'required min=0 step=0.01 
     let f = fd(e),
       v = G("inv", id),
       ttc = +f.amt,
-      max = ttcOf(v);
+      max = avoirMax(v);
     if (!(ttc > 0) || ttc > max + 0.001)
       return toast("Montant invalide : il ne peut pas dépasser " + eur(max));
     let vr = v.vat || 0,
@@ -3770,17 +3784,11 @@ ${inp("rate", "Taux de commission (%)", "", "number", 'required min=0 step=0.01 
   },
   ei(id) {
     let v = G("inv", id);
-    if (paidOf(v) > 0 || ["Payée", "Annulée"].includes(v.st))
-      return toast("Une facture réglée ou annulée ne peut pas être modifiée.");
-    A.ed("Modifier la facture", "ie", {
-      id,
-      label: v.label,
-      note: v.note,
-      depv: v.dep || "",
-      dep: 1,
-      lines: v.lines && v.lines.length ? v.lines : [{ d: v.label, q: 1, p: v.amt }],
-      btn: "Enregistrer",
-    });
+    toast(
+      "Une facture émise ne se modifie pas : émettez un avoir sur « " +
+        v.label +
+        " », puis une nouvelle facture.",
+    );
   },
   em(k, id) {
     let h = "";
@@ -4114,6 +4122,7 @@ ${inp("rate", "Taux de commission (%)", "", "number", 'required min=0 step=0.01 
       ttc = Math.round(amt * (1 + vr / 100) * 100) / 100,
       dep = +f.dep || 0,
       today = new Date().toISOString().slice(0, 10);
+    if (k == "ie") return A.ei(id);
     if (!lines.length) return toast("Ajoutez au moins une ligne de détail");
     if (dep > ttc) return toast("L’acompte dépasse le montant TTC");
     if (!SBM) {
@@ -4242,6 +4251,9 @@ ${inp("rate", "Taux de commission (%)", "", "number", 'required min=0 step=0.01 
       v = G("inv", id),
       amt = +f.amt;
     if (!(amt > 0)) return toast("Montant invalide");
+    let left = Math.round((ttcOf(v) - paidOf(v)) * 100) / 100;
+    if (amt > left + 0.005)
+      return toast("Le montant dépasse le reste à régler (" + eur(left) + ")");
     let r = await api("/rest/v1/payments", {
       m: "POST",
       h: { Prefer: "return=minimal" },
@@ -4249,10 +4261,14 @@ ${inp("rate", "Taux de commission (%)", "", "number", 'required min=0 step=0.01 
     });
     if (!r.ok) return toast("Erreur : " + ((r.j && r.j.message) || r.s));
     let sum = paidOf(v) + amt,
-      ns = sum >= ttcOf(v) ? "payee" : v.dep > 0 && sum >= v.dep ? "a_regler" : "acompte_a_regler";
-    await api("/rest/v1/invoices?id=eq." + id, { m: "PATCH", b: { status: ns } });
+      ns = invStatus(v, sum),
+      u = await api("/rest/v1/invoices?id=eq." + id, { m: "PATCH", b: { status: ns } });
     A.modal();
     await loadData();
+    if (!u.ok) {
+      render();
+      return toast("Paiement enregistré, mais le statut de la facture n’a pas été mis à jour.");
+    }
     toast(ns == "payee" ? "Facture soldée" : "Paiement enregistré");
     render();
   },
