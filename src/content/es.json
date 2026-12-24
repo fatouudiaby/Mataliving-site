@@ -47,7 +47,47 @@
     ],
     "keysLabel": "Llaves",
     "keys": "En poder de Mata Living",
-    "photos": "6 fotos adjuntas"
+    "photos": "4 fotos adjuntas",
+    "seeFull": "Ver un ejemplo completo",
+    "full": {
+      "title": "Ejemplo de informe de visita",
+      "lead": "Esto es lo que consulta en su espacio después de una visita. La vivienda y las observaciones son ficticias.",
+      "property": {
+        "label": "Vivienda",
+        "value": "Casa en Orleans"
+      },
+      "service": {
+        "label": "Servicio",
+        "value": "Visita regular"
+      },
+      "date": "Fecha",
+      "time": {
+        "label": "Horario",
+        "value": "De 9:00 a 9:45"
+      },
+      "summaryTitle": "En resumen",
+      "summary": "La vivienda está en buen estado. Un punto por resolver: una persiana del salón cierra mal.",
+      "checksTitle": "Lo que hemos revisado",
+      "details": [
+        "Todas las habitaciones, durante 30 minutos.",
+        "Calefacción, frigorífico y calentador en marcha.",
+        "Cocina, baño y sótano secos.",
+        "Cerraduras en buen estado. Una persiana del salón cierra mal."
+      ],
+      "followTitle": "Lo que le proponemos",
+      "follow": "Una bisagra de la persiana está gastada. Podemos encargarnos de que la cambien. Usted recibe un presupuesto y nada se hace sin su acuerdo.",
+      "keysTitle": "Sus llaves",
+      "keysText": "Un juego, en poder de Mata Living. Ninguna entrega durante esta visita.",
+      "photosTitle": "Fotos",
+      "captions": [
+        "Salón, después de ventilar",
+        "Comedor, sin rastro de humedad",
+        "Techo y ventana, sin filtraciones",
+        "Ventana del lado del jardín"
+      ],
+      "nextTitle": "Recibir estos informes",
+      "next": "Solicite una cuenta y añada su vivienda."
+    }
   },
   "overview": {
     "eyebrow": "Presentación",

@@ -4,7 +4,12 @@ import { locales } from "@/i18n/config";
 import { siteUrl } from "./site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/demande-de-compte", ...legalDocs.map((d) => `/legal/${d}`)];
+  const paths = [
+    "",
+    "/demande-de-compte",
+    "/exemple-de-rapport",
+    ...legalDocs.map((d) => `/legal/${d}`),
+  ];
   return paths.flatMap((path) =>
     locales.map((locale) => ({
       url: `${siteUrl}/${locale}${path}`,

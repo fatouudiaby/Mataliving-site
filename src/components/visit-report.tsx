@@ -1,7 +1,9 @@
+import Link from "next/link";
 import type { Dictionary } from "@/i18n";
 import { intlLocale, type Locale } from "@/i18n/config";
 
-const EXAMPLE_VISIT = new Date("2026-12-08T09:00:00Z");
+/** Date fictive, commune à l'aperçu et à l'exemple complet. */
+export const EXAMPLE_VISIT = new Date("2026-12-08T09:00:00Z");
 
 /** Exemple du document que le client reçoit après chaque passage. */
 export function VisitReport({ locale, t }: { locale: Locale; t: Dictionary["report"] }) {
@@ -42,7 +44,12 @@ export function VisitReport({ locale, t }: { locale: Locale; t: Dictionary["repo
           <span className="text-right font-semibold">{t.keys}</span>
         </li>
       </ul>
-      <p className="mt-3 text-sm text-muted">{t.photos}</p>
+      <div className="mt-1 -mb-3 flex items-center justify-between gap-4 text-sm">
+        <span className="text-muted">{t.photos}</span>
+        <Link className="py-3 underline underline-offset-4" href={`/${locale}/exemple-de-rapport`}>
+          {t.seeFull}
+        </Link>
+      </div>
     </figure>
   );
 }

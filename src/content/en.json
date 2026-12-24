@@ -47,7 +47,47 @@
     ],
     "keysLabel": "Keys",
     "keys": "Held by Mata Living",
-    "photos": "6 photos attached"
+    "photos": "4 photos attached",
+    "seeFull": "See a full example",
+    "full": {
+      "title": "Sample visit report",
+      "lead": "This is what you read in your client area after a visit. The property and the findings are fictional.",
+      "property": {
+        "label": "Property",
+        "value": "House in Orléans"
+      },
+      "service": {
+        "label": "Service",
+        "value": "Regular visit"
+      },
+      "date": "Date",
+      "time": {
+        "label": "Time",
+        "value": "9:00 to 9:45"
+      },
+      "summaryTitle": "Summary",
+      "summary": "The property is in good condition. One thing to fix: a living room shutter does not close properly.",
+      "checksTitle": "What we checked",
+      "details": [
+        "Every room, for 30 minutes.",
+        "Heating, fridge and water heater running.",
+        "Kitchen, bathroom and cellar dry.",
+        "Locks in good condition. One living room shutter does not close properly."
+      ],
+      "followTitle": "What we suggest",
+      "follow": "A hinge on the shutter is worn. We can have it replaced. You receive a quote, and nothing goes ahead without your approval.",
+      "keysTitle": "Your keys",
+      "keysText": "One set, held by Mata Living. No handover during this visit.",
+      "photosTitle": "Photos",
+      "captions": [
+        "Living room, after airing",
+        "Dining room, no sign of damp",
+        "Ceiling and window, no water coming in",
+        "Window on the garden side"
+      ],
+      "nextTitle": "Receive these reports",
+      "next": "Request an account, then add your property."
+    }
   },
   "overview": {
     "eyebrow": "Overview",

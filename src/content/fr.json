@@ -47,7 +47,47 @@
     ],
     "keysLabel": "Clés",
     "keys": "Détenues par Mata Living",
-    "photos": "6 photos jointes"
+    "photos": "4 photos jointes",
+    "seeFull": "Voir un exemple complet",
+    "full": {
+      "title": "Exemple de rapport de visite",
+      "lead": "Voici ce que vous consultez dans votre espace après une visite. Le logement et les constats sont fictifs.",
+      "property": {
+        "label": "Logement",
+        "value": "Maison à Orléans"
+      },
+      "service": {
+        "label": "Prestation",
+        "value": "Visite régulière"
+      },
+      "date": "Date",
+      "time": {
+        "label": "Horaires",
+        "value": "De 9 h à 9 h 45"
+      },
+      "summaryTitle": "En résumé",
+      "summary": "Le logement est en bon état. Un point à traiter : un volet du séjour ferme mal.",
+      "checksTitle": "Ce que nous avons vérifié",
+      "details": [
+        "Toutes les pièces, pendant 30 minutes.",
+        "Chauffage, réfrigérateur et chauffe-eau en marche.",
+        "Cuisine, salle de bains et cave sèches.",
+        "Serrures en bon état. Un volet du séjour ferme mal."
+      ],
+      "followTitle": "Ce que nous vous proposons",
+      "follow": "Une charnière du volet est usée. Nous pouvons la faire remplacer. Vous recevez un devis, et rien n’est engagé sans votre accord.",
+      "keysTitle": "Vos clés",
+      "keysText": "Un jeu, détenu par Mata Living. Aucune remise pendant cette visite.",
+      "photosTitle": "Photos",
+      "captions": [
+        "Séjour, après aération",
+        "Salle à manger, aucune trace d’humidité",
+        "Plafond et fenêtre, aucune infiltration",
+        "Fenêtre côté jardin"
+      ],
+      "nextTitle": "Recevoir ces rapports",
+      "next": "Demandez un compte, puis ajoutez votre logement."
+    }
   },
   "overview": {
     "eyebrow": "Présentation",
