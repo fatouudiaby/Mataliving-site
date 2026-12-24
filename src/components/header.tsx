@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/i18n";
 import type { Locale } from "@/i18n/config";
@@ -27,11 +28,20 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
         {t.nav.skip}
       </a>
       <Container className="flex h-18 items-center justify-between">
-        <Link
-          className="shrink-0 py-2 pr-2 font-script text-[2rem] leading-none whitespace-nowrap"
-          href={`/${locale}`}
-        >
-          Mata Living
+        <Link className="flex shrink-0 items-center gap-3 whitespace-nowrap" href={`/${locale}`}>
+          <Image
+            className="h-11 w-auto max-[360px]:hidden"
+            src="/images/monogramme-clair.png"
+            alt=""
+            width={150}
+            height={109}
+          />
+          <span>
+            <span className="block pr-2 font-script text-[1.75rem] leading-none">Mata Living</span>
+            <span className="mt-0.5 hidden text-[0.625rem] sm:block nav:hidden xl:block tracking-[0.18em] text-brass-light uppercase">
+              {t.brand.tagline}
+            </span>
+          </span>
         </Link>
         <SiteNav menuLabel={t.nav.menu} links={links}>
           <LanguageSwitch locale={locale} label={t.nav.language} />

@@ -23,7 +23,7 @@
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-script: "Pinyon Script", cursive;
 
-  --breakpoint-nav: 62.5rem;
+  --breakpoint-nav: 66rem;
 
   /* Uniquement opacity, translate et scale : le navigateur les anime sans recalculer la page. */
   --animate-arrive: arrive 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
