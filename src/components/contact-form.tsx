@@ -22,7 +22,7 @@ export function ContactForm({ locale, t }: Props) {
   }
   return (
     <form className="space-y-5" action={action}>
-      <TextField label={t.form.lastName} {...field("name")} autoComplete="name" required />
+      <TextField label={t.form.fullName} {...field("name")} autoComplete="name" required />
       <TextField
         label={t.form.email}
         {...field("email")}

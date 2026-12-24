@@ -54,16 +54,16 @@ export function PlanPicker({ locale, plans, t }: Props) {
                 <span className="font-sans text-sm text-muted">{t.perMonth}</span>
               </p>
               <p className="mt-5 text-sm">{plural(locale, plan.maxHomes, t.upTo)}</p>
-              {plan.visitsIncluded > 0 && (
-                <p className="mt-2 text-sm text-muted">
-                  {plural(locale, plan.visitsIncluded, t.visits)}
-                </p>
-              )}
+              <p className="mt-2 text-sm text-muted">
+                {plan.visitsIncluded > 0
+                  ? plural(locale, plan.visitsIncluded, t.visits)
+                  : t.noVisits}
+              </p>
               <div className="mt-auto pt-6">
                 <Link
                   className={button(recommended ? "primary" : "outline", "w-full")}
                   href={`/${locale}/demande-de-compte?formule=${plan.id}`}
-                  aria-label={`${t.choose} : ${plan.name}`}
+                  aria-label={`${t.choose} (${plan.name})`}
                 >
                   {t.choose}
                 </Link>

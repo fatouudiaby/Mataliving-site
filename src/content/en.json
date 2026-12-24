@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Mata Living — Your property, our presence",
-    "description": "Second-home care in Orléans and the surrounding area: regular visits, upkeep, key handling and photo reports."
+    "title": "Second-home care in Orléans — Mata Living",
+    "description": "We look after your second home in Orléans and the surrounding area: regular visits, upkeep, key handling and reports with photos."
   },
   "brand": {
     "tagline": "Presence & residences"
@@ -18,9 +18,9 @@
     "menu": "Menu"
   },
   "hero": {
-    "eyebrow": "Second-home care",
+    "eyebrow": "Second-home care in Orléans",
     "title": "Your property,",
-    "lead": "Visits, upkeep, keys, photo reports: we look after your second home while you are away.",
+    "lead": "We look after your second home while you are away: visits, upkeep, key handling. After every visit, you can read a report with photos.",
     "seePlans": "See our plans",
     "titleAccent": "our presence."
   },
@@ -42,7 +42,7 @@
       },
       {
         "label": "Shutters and locks",
-        "result": "Closed"
+        "result": "Checked"
       }
     ],
     "keysLabel": "Keys",
@@ -51,52 +51,52 @@
   },
   "overview": {
     "eyebrow": "Overview",
-    "title": "A presence service, elegant and rigorous.",
-    "p1": "Mata Living looks after second homes for owners who do not rent them out. A fixed monthly subscription, regular visits depending on the plan, and additional services whenever you need them.",
-    "p2": "Do you rent out your property? This site is not for rented properties: they are managed directly through Airbnb."
+    "title": "For second homes that are not rented out.",
+    "p1": "We visit your property regularly, depending on your plan, for a fixed monthly price. You request everything else as you need it.",
+    "p2": "Do you rent out your property? Our plans do not cover rented properties: they are managed directly through Airbnb."
   },
   "guarantees": {
-    "eyebrow": "What you are guaranteed",
-    "title": "Hand over your keys, and stop thinking about them.",
+    "eyebrow": "Staying informed",
+    "title": "Know what is happening at home, even from afar.",
     "items": [
       {
-        "title": "A documented presence",
-        "text": "Every visit produces a dated report with photos, available in your account. You know what was done, and when."
+        "title": "A report after every visit",
+        "text": "It is dated, includes photos and is available in your account. You know what was done, and when."
       },
       {
-        "title": "Your keys accounted for",
-        "text": "Every key handover and return is recorded, with the date and the person. At any moment you know who holds them."
+        "title": "Keys tracked at every handover",
+        "text": "Each time keys are handed over or returned, we record the date and the person. You always know who holds them."
       },
       {
-        "title": "Nothing without your say-so",
-        "text": "Every visit is requested, then confirmed one by one. No quote goes ahead without your acceptance, and you are notified 48 h and 24 h before each visit."
+        "title": "Nothing without your agreement",
+        "text": "You request a service, we confirm it. No quote goes ahead without your acceptance. You receive a reminder 48 h and 24 h before each visit."
       },
       {
-        "title": "Your access stays yours",
-        "text": "Codes, keys, alarms, instructions: this information is visible only to you and Mata Living, and is never passed to a third party without your agreement."
+        "title": "Codes that stay confidential",
+        "text": "Codes, keys, alarms, instructions: only you and we can see this information. We never pass it to a third party without your agreement."
       }
     ]
   },
   "banner": {
     "line1": "Orléans and the surrounding area.",
-    "line2": "We look after your properties as if they were our own."
+    "line2": "When you are away, we are there."
   },
   "services": {
     "eyebrow": "Our services",
-    "title": "Attention to every detail.",
-    "note": "The Essentiel, Confort and Prestige plans include 4 regular visits per month and per property; the Ponctuelle plan includes none. Everything else is requested as you need it, with a quote before any work begins.",
+    "title": "What we do in your home.",
+    "note": "The Essentiel, Confort and Prestige plans include 4 regular visits per month and per property. The Ponctuelle plan includes none. Every additional service is quoted before any work begins.",
     "families": {
       "veiller": {
         "title": "Watching over the property",
-        "text": "Regular visits, an eye on everything that can deteriorate while you are away, and a photo report after each one."
+        "text": "We check the general condition and the equipment, and tell you about anything that deteriorates while you are away."
       },
       "entretenir": {
         "title": "Upkeep and preparation",
-        "text": "A clean, well-kept home, ready to live in every time you arrive."
+        "text": "Cleaning, linen, minor maintenance: you arrive to a clean home, ready to live in."
       },
       "recevoir": {
         "title": "Access and coordination",
-        "text": "We open the door in your place and see the work through to the end."
+        "text": "We let in deliveries and contractors for you, and follow the work through to the end."
       }
     },
     "names": {
@@ -106,7 +106,7 @@
       "equipements": "Equipment check",
       "aeration": "Airing and routine upkeep",
       "rapport": "Visit report with photos",
-      "menage": "Cleaning and making good",
+      "menage": "Cleaning and tidying",
       "preparation": "Preparation before arrival",
       "linge": "Linen service",
       "maintenance": "Minor maintenance",
@@ -114,24 +114,24 @@
       "livraisons": "Receiving deliveries and contractors",
       "presence": "Attendance during technical work",
       "coordination": "Coordinating outside services",
-      "travaux": "Monitoring works and faults"
+      "travaux": "Monitoring of works and faults"
     }
   },
   "process": {
     "eyebrow": "How it works",
-    "title": "Transparent reporting.",
+    "title": "From request to report.",
     "steps": [
-      "Create your account and your properties",
-      "Request a service and a time slot",
-      "Mata Living confirms manually",
-      "Reminders 48 h and 24 h beforehand",
-      "Report with photos, quote, invoice"
+      "You request an account, then add your properties.",
+      "You request a service and a time slot.",
+      "You accept the quote, then we confirm the time slot.",
+      "You receive a reminder 48 h and 24 h before the visit.",
+      "You view the report with photos and your invoices."
     ]
   },
   "plans": {
     "eyebrow": "Our plans",
-    "title": "Plans",
-    "lead": "One fixed price per month. For second homes that are not rented out.",
+    "title": "A price based on how many properties you have.",
+    "lead": "A fixed monthly subscription, only for second homes that are not rented out.",
     "howMany": "How many properties?",
     "homes": {
       "one": "{n} property",
@@ -139,7 +139,7 @@
     },
     "orMore": "{homes} or more",
     "upTo": {
-      "one": "Up to {n} property",
+      "one": "For {n} property",
       "other": "Up to {n} properties"
     },
     "perMonth": "/month",
@@ -148,7 +148,8 @@
       "other": "{n} regular visits included per month and per property"
     },
     "recommended": "Recommended for you",
-    "choose": "Choose this plan"
+    "choose": "Choose this plan",
+    "noVisits": "No visits included: additional services, with a quote first"
   },
   "form": {
     "lastName": "Last name",
@@ -159,36 +160,37 @@
     "message": "Message",
     "plan": "Chosen plan",
     "notRented": "I confirm that my second home is not rented out.",
-    "send": "Send",
+    "send": "Send my message",
     "sending": "Sending…",
     "errors": {
       "required": "This field is required.",
-      "email": "This email address is not valid.",
-      "tooShort": "Your message is too short.",
-      "tooLong": "This text is too long.",
+      "email": "Check this email address. Example: name@example.com",
+      "tooShort": "Your message is too short: write at least 5 characters.",
+      "tooLong": "This text is too long. Please shorten it.",
       "plan": "Choose a plan.",
-      "notRented": "The service is only for homes that are not rented out.",
+      "notRented": "Tick this box to continue: the service is only for second homes that are not rented out.",
       "server": "Sending failed. Please try again in a moment."
-    }
+    },
+    "fullName": "Full name"
   },
   "contact": {
     "eyebrow": "Contact",
     "title": "Let’s talk about your property.",
     "privacy": "Your details are used only to answer your enquiry.",
-    "success": "Message sent. We will get back to you shortly."
+    "success": "Message sent. We will reply as soon as we can."
   },
   "account": {
     "title": "Request an account",
-    "lead": "Your request will be reviewed by Mata Living. Once approved, you will receive a unique username and a temporary code.",
+    "lead": "We review every request. Once yours is approved, you receive a username and a temporary code to log in.",
     "submit": "Send my request",
     "privacy": "Your details are used only to review your request and manage your account.",
-    "success": "Request sent. Mata Living will contact you once it has been reviewed.",
+    "success": "Request sent. We will contact you once we have reviewed it.",
     "hasAccount": "I already have an account"
   },
   "login": {
     "title": "Log in",
-    "soon": "The client area of this new version is under construction.",
-    "noAccount": "No account? Request one"
+    "soon": "The client area is not open yet.",
+    "noAccount": "No account yet? Request an account"
   },
   "demo": "Demonstration mode: nothing was sent or saved.",
   "legal": {
@@ -196,7 +198,7 @@
     "cgv": "Terms and conditions",
     "confidentialite": "Privacy policy",
     "note": "These legal documents are published in French, the language of the contract. Ask us for a translation if you need one.",
-    "back": "Back to the site"
+    "back": "Back to the home page"
   },
   "notFound": {
     "title": "Page not found",
