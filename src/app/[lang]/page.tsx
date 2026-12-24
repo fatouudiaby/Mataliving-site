@@ -22,25 +22,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
   const plans = await getPlans();
-  const sections = [
-    { id: "presentation", label: t.nav.overview },
-    { id: "garanties", label: t.nav.guarantees },
-    { id: "prestations", label: t.nav.services },
-    { id: "fonctionnement", label: t.nav.process },
-    { id: "formules", label: t.nav.plans },
-    { id: "contact", label: t.nav.contact },
-  ];
 
   return (
     <>
-      <ScrollEffects label={t.nav.sections} sections={sections} />
-      <Header locale={lang} t={t}>
-        {sections.map((s) => (
-          <a key={s.id} className="h" href={`#${s.id}`}>
-            {s.label}
-          </a>
-        ))}
-      </Header>
+      <ScrollEffects />
+      <Header locale={lang} t={t} />
 
       <main id="contenu">
         <div className="wrap">
@@ -53,15 +39,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               <p className="muted">{t.hero.lead}</p>
               <div className="row">
                 <Link className="btn" href={`/${lang}/demande-de-compte`}>
-                  {t.hero.start}
+                  {t.nav.requestAccount}
                 </Link>
                 <a className="btn l" href="#formules">
                   {t.hero.seePlans}
                 </a>
-              </div>
-              <div className="hint" aria-hidden="true">
-                <i />
-                {t.hero.scroll}
               </div>
             </div>
             <div className="vis">
@@ -141,25 +123,20 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </section>
         </div>
 
-        <section className="band pin" id="fonctionnement">
-          <div className="pinin">
-            <div className="wrap">
-              <span className="eb">{t.process.eyebrow}</span>
-              <h2>{t.process.title}</h2>
-              <div className="track">
-                <i />
-              </div>
-              <ol className="cards flow">
-                {t.process.steps.map((step, i) => (
-                  <li className="card" key={step}>
-                    <b className="no" aria-hidden="true">
-                      {i + 1}
-                    </b>
-                    <p>{step}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
+        <section className="band" id="fonctionnement">
+          <div className="wrap">
+            <span className="eb">{t.process.eyebrow}</span>
+            <h2>{t.process.title}</h2>
+            <ol className="cards flow">
+              {t.process.steps.map((step, i) => (
+                <li className="card" key={step}>
+                  <b className="no" aria-hidden="true">
+                    {i + 1}
+                  </b>
+                  <p>{step}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 

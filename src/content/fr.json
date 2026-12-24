@@ -3,10 +3,10 @@
     "title": "Mata Living — Votre patrimoine, notre présence",
     "description": "Conciergerie pour résidences secondaires à Orléans et dans son agglomération : visites régulières, entretien, gestion des clés et rapports photo."
   },
-  "brand": { "tagline": "Présence & résidences" },
+  "brand": {
+    "tagline": "Présence & résidences"
+  },
   "nav": {
-    "overview": "Présentation",
-    "guarantees": "Garanties",
     "services": "Prestations",
     "process": "Fonctionnement",
     "plans": "Formules",
@@ -14,17 +14,15 @@
     "login": "Connexion",
     "requestAccount": "Demander un compte",
     "language": "Langue",
-    "sections": "Sections",
-    "skip": "Aller au contenu"
+    "skip": "Aller au contenu",
+    "menu": "Menu"
   },
   "hero": {
     "eyebrow": "Gestion de résidences secondaires",
     "title": "Votre patrimoine,",
     "titleAccent": "notre présence.",
     "lead": "Visites, entretien, clés, rapports photos : nous veillons sur votre résidence secondaire en votre absence.",
-    "start": "Commencer",
-    "seePlans": "Voir nos formules",
-    "scroll": "Faites défiler"
+    "seePlans": "Voir nos formules"
   },
   "overview": {
     "eyebrow": "Présentation",
@@ -110,9 +108,15 @@
     "title": "Abonnements",
     "lead": "Un prix fixe par mois. Réservé aux résidences secondaires non louées.",
     "howMany": "Combien de logements ?",
-    "homes": { "one": "{n} logement", "other": "{n} logements" },
+    "homes": {
+      "one": "{n} logement",
+      "other": "{n} logements"
+    },
     "orMore": "{homes} ou plus",
-    "upTo": { "one": "Jusqu’à {n} logement", "other": "Jusqu’à {n} logements" },
+    "upTo": {
+      "one": "Jusqu’à {n} logement",
+      "other": "Jusqu’à {n} logements"
+    },
     "perMonth": "/mois",
     "visits": {
       "one": "{n} visite régulière incluse par mois et par logement",

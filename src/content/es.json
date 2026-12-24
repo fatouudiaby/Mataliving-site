@@ -3,10 +3,10 @@
     "title": "Mata Living — Su patrimonio, nuestra presencia",
     "description": "Cuidado de segundas residencias en Orleans y su área metropolitana: visitas regulares, mantenimiento, gestión de llaves e informes con fotos."
   },
-  "brand": { "tagline": "Presencia y residencias" },
+  "brand": {
+    "tagline": "Presencia y residencias"
+  },
   "nav": {
-    "overview": "Presentación",
-    "guarantees": "Garantías",
     "services": "Servicios",
     "process": "Cómo funciona",
     "plans": "Planes",
@@ -14,17 +14,15 @@
     "login": "Iniciar sesión",
     "requestAccount": "Solicitar una cuenta",
     "language": "Idioma",
-    "sections": "Secciones",
-    "skip": "Ir al contenido"
+    "skip": "Ir al contenido",
+    "menu": "Menú"
   },
   "hero": {
     "eyebrow": "Gestión de segundas residencias",
     "title": "Su patrimonio,",
     "titleAccent": "nuestra presencia.",
     "lead": "Visitas, mantenimiento, llaves, informes con fotos: cuidamos de su segunda residencia en su ausencia.",
-    "start": "Empezar",
-    "seePlans": "Ver nuestros planes",
-    "scroll": "Desplácese"
+    "seePlans": "Ver nuestros planes"
   },
   "overview": {
     "eyebrow": "Presentación",
@@ -110,9 +108,15 @@
     "title": "Planes",
     "lead": "Un precio fijo al mes. Reservado a segundas residencias no alquiladas.",
     "howMany": "¿Cuántas viviendas?",
-    "homes": { "one": "{n} vivienda", "other": "{n} viviendas" },
+    "homes": {
+      "one": "{n} vivienda",
+      "other": "{n} viviendas"
+    },
     "orMore": "{homes} o más",
-    "upTo": { "one": "Hasta {n} vivienda", "other": "Hasta {n} viviendas" },
+    "upTo": {
+      "one": "Hasta {n} vivienda",
+      "other": "Hasta {n} viviendas"
+    },
     "perMonth": "/mes",
     "visits": {
       "one": "{n} visita regular incluida al mes y por vivienda",

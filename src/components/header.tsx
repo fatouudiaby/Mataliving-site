@@ -1,14 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import type { Dictionary } from "@/i18n";
 import type { Locale } from "@/i18n/config";
 import { LanguageSwitch } from "./language-switch";
+import { SiteNav } from "./site-nav";
 
-type Props = { locale: Locale; t: Dictionary; children?: ReactNode };
+/** En-tête identique sur toutes les pages. */
+export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
+  const links = [
+    { id: "prestations", label: t.nav.services },
+    { id: "fonctionnement", label: t.nav.process },
+    { id: "formules", label: t.nav.plans },
+    { id: "contact", label: t.nav.contact },
+  ].map((link) => ({ ...link, href: `/${locale}#${link.id}` }));
 
-/** En-tête commun ; « children » reçoit les liens propres à chaque page. */
-export function Header({ locale, t, children }: Props) {
   return (
     <header className="top">
       <a className="skip" href="#contenu">
@@ -21,16 +26,15 @@ export function Header({ locale, t, children }: Props) {
             Mata Living<small>{t.brand.tagline}</small>
           </span>
         </Link>
-        <nav className="nav">
-          {children}
+        <SiteNav menuLabel={t.nav.menu} links={links}>
           <LanguageSwitch locale={locale} label={t.nav.language} />
-          <Link className="btn s l" href={`/${locale}/connexion`}>
+          <Link className="btn l" href={`/${locale}/connexion`}>
             {t.nav.login}
           </Link>
-          <Link className="btn s cta" href={`/${locale}/demande-de-compte`}>
+          <Link className="btn" href={`/${locale}/demande-de-compte`}>
             {t.nav.requestAccount}
           </Link>
-        </nav>
+        </SiteNav>
       </div>
     </header>
   );

@@ -3,10 +3,10 @@
     "title": "Mata Living — Your property, our presence",
     "description": "Second-home care in Orléans and the surrounding area: regular visits, upkeep, key handling and photo reports."
   },
-  "brand": { "tagline": "Presence & residences" },
+  "brand": {
+    "tagline": "Presence & residences"
+  },
   "nav": {
-    "overview": "Overview",
-    "guarantees": "Guarantees",
     "services": "Services",
     "process": "How it works",
     "plans": "Plans",
@@ -14,17 +14,15 @@
     "login": "Log in",
     "requestAccount": "Request an account",
     "language": "Language",
-    "sections": "Sections",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "menu": "Menu"
   },
   "hero": {
     "eyebrow": "Second-home care",
     "title": "Your property,",
     "titleAccent": "our presence.",
     "lead": "Visits, upkeep, keys, photo reports: we look after your second home while you are away.",
-    "start": "Get started",
-    "seePlans": "See our plans",
-    "scroll": "Scroll down"
+    "seePlans": "See our plans"
   },
   "overview": {
     "eyebrow": "Overview",
@@ -110,9 +108,15 @@
     "title": "Plans",
     "lead": "One fixed price per month. For second homes that are not rented out.",
     "howMany": "How many properties?",
-    "homes": { "one": "{n} property", "other": "{n} properties" },
+    "homes": {
+      "one": "{n} property",
+      "other": "{n} properties"
+    },
     "orMore": "{homes} or more",
-    "upTo": { "one": "Up to {n} property", "other": "Up to {n} properties" },
+    "upTo": {
+      "one": "Up to {n} property",
+      "other": "Up to {n} properties"
+    },
     "perMonth": "/month",
     "visits": {
       "one": "{n} regular visit included per month and per property",
