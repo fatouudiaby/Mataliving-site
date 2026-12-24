@@ -13,7 +13,7 @@ export function fieldState(state: FormState, t: Dictionary["form"], name: string
 
 export const labelClass = "mb-1.5 block text-sm font-semibold";
 export const controlClass =
-  "block min-h-11 w-full rounded-sm border border-muted/60 bg-white px-3 py-2.5 aria-invalid:border-danger";
+  "block min-h-11 w-full rounded-lg border border-muted/60 bg-white px-3 py-2.5 aria-invalid:border-danger";
 
 type Common = { label: string; name: string; error?: string };
 
