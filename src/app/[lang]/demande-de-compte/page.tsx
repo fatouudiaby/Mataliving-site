@@ -25,8 +25,23 @@ export default async function AccountRequestPage({ params }: Props) {
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
   const plans = await getPlans();
+  const next = (
+    <section>
+      <h2 className="text-2xl">{t.account.nextTitle}</h2>
+      <ol className="mt-3 border-t border-line">
+        {t.account.next.map((step, i) => (
+          <li key={step} className="flex items-baseline gap-4 border-b border-line py-4">
+            <span className="font-serif text-2xl leading-none text-olive-700" aria-hidden="true">
+              {i + 1}
+            </span>
+            <p className="leading-relaxed">{step}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
   return (
-    <SimplePage locale={lang} t={t} title={t.account.title}>
+    <SimplePage locale={lang} t={t} title={t.account.title} aside={next}>
       <p className="text-muted">{t.account.lead}</p>
       <Suspense>
         <AccountForm

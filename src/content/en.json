@@ -221,11 +221,17 @@
   },
   "account": {
     "title": "Request an account",
-    "lead": "We review every request. Once yours is approved, you receive a username and a temporary code to log in.",
+    "lead": "We review every request before opening an account.",
     "submit": "Send my request",
     "privacy": "Your details are used only to review your request and manage your account.",
     "success": "Request sent. We will contact you once we have reviewed it.",
-    "hasAccount": "I already have an account"
+    "hasAccount": "I already have an account",
+    "nextTitle": "What happens next",
+    "next": [
+      "We review your request.",
+      "You receive a username and a temporary code to log in.",
+      "You add your property and request a first service."
+    ]
   },
   "login": {
     "title": "Log in",

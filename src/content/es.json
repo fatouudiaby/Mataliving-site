@@ -221,11 +221,17 @@
   },
   "account": {
     "title": "Solicitar una cuenta",
-    "lead": "Estudiamos cada solicitud. Una vez aceptada la suya, recibe un identificador y un código provisional para iniciar sesión.",
+    "lead": "Estudiamos cada solicitud antes de abrir una cuenta.",
     "submit": "Enviar mi solicitud",
     "privacy": "Sus datos se utilizan únicamente para estudiar su solicitud y gestionar su cuenta.",
     "success": "Solicitud enviada. Nos pondremos en contacto con usted después de estudiarla.",
-    "hasAccount": "Ya tengo una cuenta"
+    "hasAccount": "Ya tengo una cuenta",
+    "nextTitle": "Y después",
+    "next": [
+      "Estudiamos su solicitud.",
+      "Recibe un identificador y un código provisional para iniciar sesión.",
+      "Añade su vivienda y solicita un primer servicio."
+    ]
   },
   "login": {
     "title": "Iniciar sesión",

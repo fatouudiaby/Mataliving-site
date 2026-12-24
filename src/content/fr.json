@@ -221,11 +221,17 @@
   },
   "account": {
     "title": "Demander un compte",
-    "lead": "Nous étudions chaque demande. Une fois la vôtre acceptée, vous recevez un identifiant et un code provisoire pour vous connecter.",
+    "lead": "Nous étudions chaque demande avant d’ouvrir un compte.",
     "submit": "Envoyer ma demande",
     "privacy": "Vos données servent uniquement à étudier votre demande et à gérer votre compte.",
     "success": "Demande envoyée. Nous vous recontacterons après l’avoir étudiée.",
-    "hasAccount": "J’ai déjà un compte"
+    "hasAccount": "J’ai déjà un compte",
+    "nextTitle": "Et ensuite",
+    "next": [
+      "Nous étudions votre demande.",
+      "Vous recevez un identifiant et un code provisoire pour vous connecter.",
+      "Vous ajoutez votre logement et demandez une première prestation."
+    ]
   },
   "login": {
     "title": "Connexion",

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { requestAccount } from "@/app/actions";
 import type { Plan } from "@/data/catalog";
 import type { Dictionary } from "@/i18n";
@@ -33,6 +33,9 @@ export function AccountForm({ locale, plans, t }: Props) {
     return { name, error, defaultValue: value };
   };
   const plan = fieldState(state, t.form, "plan");
+  const [chosenId, setChosenId] = useState<string>();
+  const initialId = plan.value ?? plans.find((p) => p.id === wanted)?.id ?? plans[0]?.id;
+  const chosen = plans.find((p) => p.id === (chosenId ?? initialId));
   const notRented = fieldState(state, t.form, "notRented");
 
   if (state.status === "sent" || state.status === "demo") {
@@ -40,18 +43,20 @@ export function AccountForm({ locale, plans, t }: Props) {
   }
   return (
     <form className="space-y-5" action={action}>
-      <TextField
-        label={t.form.lastName}
-        {...field("lastName")}
-        autoComplete="family-name"
-        required
-      />
-      <TextField
-        label={t.form.firstName}
-        {...field("firstName")}
-        autoComplete="given-name"
-        required
-      />
+      <div className="grid gap-5 sm:grid-cols-2">
+        <TextField
+          label={t.form.lastName}
+          {...field("lastName")}
+          autoComplete="family-name"
+          required
+        />
+        <TextField
+          label={t.form.firstName}
+          {...field("firstName")}
+          autoComplete="given-name"
+          required
+        />
+      </div>
       <TextField
         label={t.form.email}
         {...field("email")}
@@ -69,14 +74,25 @@ export function AccountForm({ locale, plans, t }: Props) {
           id="champ-plan"
           name="plan"
           key={plan.value ?? wanted}
-          defaultValue={plan.value ?? plans.find((p) => p.id === wanted)?.id ?? plans[0]?.id}
+          defaultValue={initialId}
+          onChange={(e) => setChosenId(e.target.value)}
+          aria-describedby="detail-formule"
         >
           {plans.map((p) => (
             <option key={p.id} value={p.id}>
-              {`${p.name} — ${plural(locale, p.maxHomes, t.plans.upTo)} — ${euros(locale, p.pricePerMonth)}${t.plans.perMonth}`}
+              {`${p.name}, ${euros(locale, p.pricePerMonth)}${t.plans.perMonth}`}
             </option>
           ))}
         </select>
+        {chosen && (
+          <p className="mt-2 text-sm text-muted" id="detail-formule" aria-live="polite">
+            {plural(locale, chosen.maxHomes, t.plans.upTo)}.{" "}
+            {chosen.visitsIncluded > 0
+              ? plural(locale, chosen.visitsIncluded, t.plans.visits)
+              : t.plans.noVisits}
+            .
+          </p>
+        )}
         <FieldError name="plan" text={plan.error} />
       </div>
       <div>
