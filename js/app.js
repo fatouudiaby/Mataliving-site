@@ -540,7 +540,7 @@ const mine = () => (S.me.role == "owner" ? D.homes.filter((h) => h.owner == S.me
       : S.me.role == "staff"
         ? D.bk.filter((b) => b.staff == S.me.id)
         : D.bk;
-const H = (t, a = "") => `<div class="mt"><h2>${t}</h2><div class="row">${a}</div></div>`;
+const H = (t, a = "") => `<div class="mt"><h2>${E(t)}</h2><div class="row">${a}</div></div>`;
 const SLOTS = ["09:00", "11:00", "14:00", "16:00"];
 const busy = (d, sl, skip) =>
   D.bk.filter((b) => b.date == d && b.slot == sl && b.st != 5 && b.id != skip);
@@ -561,7 +561,7 @@ function calHTML(M, L) {
   for (let day = 1; day <= nd; day++) {
     let ds = M + "-" + String(day).padStart(2, "0"),
       ev = L.filter((b) => b.date == ds).sort((a, b) => (a.slot < b.slot ? -1 : 1));
-    cells += `<div class="d${ds == td ? " today" : ""}"><span class="n">${day}</span>${ev.map((b) => `<button class="e s${b.st}" onclick="A.go('bk','${b.id}')" title="${E(b.slot + " · " + (G("svc", b.svc).name || "") + " · " + (G("homes", b.home).name || "") + " · " + ST[b.st])}">${b.slot} ${E((G("homes", b.home).name || "").slice(0, 14))}</button>`).join("")}</div>`;
+    cells += `<div class="d${ds == td ? " today" : ""}"><span class="n">${day}</span>${ev.map((b) => `<button class="e s${b.st}" onclick="A.go('bk','${b.id}')" title="${E(b.slot + " · " + (G("svc", b.svc).name || "") + " · " + (G("homes", b.home).name || "") + " · " + ST[b.st])}">${E(b.slot)} ${E((G("homes", b.home).name || "").slice(0, 14))}</button>`).join("")}</div>`;
   }
   return `<div class="pan"><div class="calnav"><button class="btn s l" onclick="A.mv(-1)">← Mois précédent</button><b>${lbl}</b><button class="btn s l" onclick="A.mv(1)">Mois suivant →</button></div><div class="cal">${["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"].map((d) => `<div class="dow">${d}</div>`).join("")}${cells}</div><p style="font-size:11px;color:var(--mut);margin:12px 0 0">Cliquez sur une intervention pour l’ouvrir. Couleurs : beige = à confirmer, vert = en cours, gris = terminée, rouge = annulée.</p></div>`;
 }
@@ -571,14 +571,14 @@ const bkRows = (adm) =>
   myb()
     .sort((a, b) => (a.date > b.date ? 1 : -1))
     .map((b) => [
-      b.date + " " + b.slot,
+      E(b.date + " " + b.slot),
       E(G("homes", b.home).name),
       E(G("svc", b.svc).name),
       tag(ST[b.st]),
       `<div class="row"><button class="btn s l" onclick="A.go('bk','${b.id}')">Détail</button></div>`,
     ]);
 const HC = (h, ad) =>
-  `<div class="card"><h3>${E(h.name)}</h3><p>${E(h.address)}<br>${h.type} · ${h.surface} m² · ${h.rooms} pièces</p><br><div class="row"><button class="btn s l" onclick="A.go('homes','${h.id}')">Fiche</button>${ad ? `<button class="btn s l" onclick="A.edit('${h.id}')">Modifier</button>` : cmb("home", h.id)}</div></div>`;
+  `<div class="card"><h3>${E(h.name)}</h3><p>${E(h.address)}<br>${E(h.type)} · ${E(h.surface)} m² · ${E(h.rooms)} pièces</p><br><div class="row"><button class="btn s l" onclick="A.go('homes','${h.id}')">Fiche</button>${ad ? `<button class="btn s l" onclick="A.edit('${h.id}')">Modifier</button>` : cmb("home", h.id)}</div></div>`;
 /* ---------- langues : français (source), anglais, espagnol ----------
    La traduction se fait après le rendu, en parcourant le texte affiché :
    le code des écrans reste en français et rien n'est dupliqué. */
@@ -1720,7 +1720,7 @@ const V = {
       (L.length
         ? L.map(
             (b) =>
-              `<div class="pan" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${E(G("svc", b.svc).name)} — ${E(G("homes", b.home).name)}</h3><span class="smallmuted" style="font-size:12px;color:var(--mut)">${b.date} à ${b.slot} ${tag(ST[b.st])}</span></div><p style="white-space:pre-line">${E(b.report) || "<i>Pas de texte</i>"}</p><div class="ph">${(b.photos || []).map((ph) => `<img src="${ph.d}" title="${E(ph.t)}">`).join("")}</div><div class="row" style="margin-top:8px"><button class="btn s l" onclick="A.go('bk','${b.id}')">Ouvrir l’intervention</button></div></div>`,
+              `<div class="pan" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${E(G("svc", b.svc).name)} — ${E(G("homes", b.home).name)}</h3><span class="smallmuted" style="font-size:12px;color:var(--mut)">${E(b.date)} à ${E(b.slot)} ${tag(ST[b.st])}</span></div><p style="white-space:pre-line">${E(b.report) || "<i>Pas de texte</i>"}</p><div class="ph">${(b.photos || []).map((ph) => `<img src="${E(ph.d)}" title="${E(ph.t)}">`).join("")}</div><div class="row" style="margin-top:8px"><button class="btn s l" onclick="A.go('bk','${b.id}')">Ouvrir l’intervention</button></div></div>`,
           ).join("")
         : '<div class="pan">Aucun rapport pour le moment.</div>')
     );
@@ -1773,11 +1773,11 @@ const V = {
       stf = D.users.filter((u) => u.role == "staff");
     return (
       H("Intervention", `<button class="btn s l" onclick="A.go('bks')">← Retour</button>`) +
-      `<div class="g2"><div class="pan"><h3>${E(G("svc", b.svc).name)}</h3><p>${b.date} à ${b.slot} ${tag(ST[b.st])}</p><p><b>${E(h.name)}</b><br>${E(h.address)}<br>Frais de déplacement : ${eur(z.fee)}</p>${r != "owner" ? `<p><b>Accès :</b> ${E(h.keys)} — code ${E(h.code)}<br><b>Consignes :</b> ${E(h.instr)} ${E(h.notes)}<br><b>Urgence :</b> ${E(h.emerg)}</p>` : ""}
+      `<div class="g2"><div class="pan"><h3>${E(G("svc", b.svc).name)}</h3><p>${E(b.date)} à ${E(b.slot)} ${tag(ST[b.st])}</p><p><b>${E(h.name)}</b><br>${E(h.address)}<br>Frais de déplacement : ${eur(z.fee)}</p>${r != "owner" ? `<p><b>Accès :</b> ${E(h.keys)} — code ${E(h.code)}<br><b>Consignes :</b> ${E(h.instr)} ${E(h.notes)}<br><b>Urgence :</b> ${E(h.emerg)}</p>` : ""}
 ${r == "admin" ? `<div class="row">${b.st == 0 ? `<button class="btn s" onclick="A.conf('${b.id}')">Valider la demande</button>` : ""}<select style="width:auto" onchange="A.asg('${b.id}',this.value)"><option value="">Attribuer…</option>${stf.map((s) => `<option value="${s.id}" ${s.id == b.staff ? "selected" : ""}>${E(s.name)}</option>`)}</select></div>` : ""}
 ${r == "admin" && b.st >= 1 && b.st < 4 ? `<button class="btn" onclick="A.next('${b.id}')">Passer à : ${ST[b.st + 1]}</button>` : ""}
 ${r == "owner" && b.st < 4 ? cmb("booking", b.id) : ""}${r == "admin" && b.st < 4 ? `<button class="btn s l" onclick="A.em('booking','${b.id}')">Modifier</button>` : ""}${r == "owner" && b.st < 2 ? `<button class="btn s r" onclick="A.del('${b.id}')">Annuler</button>` : ""}<p class="smallmuted" style="font-size:12px;color:var(--mut)">Rappels automatiques 48 h et 24 h avant (email/SMS à connecter).</p></div>
-<div class="pan"><h3>Rapport & photos</h3><p>${E(b.report) || "<i>Pas encore de rapport.</i>"}</p><div class="ph">${b.photos.map((p) => `<img src="${p.d}" title="${p.t}">`).join("")}</div>${r == "admin" ? `<form onsubmit="A.rep(event,'${b.id}')"><label>Rapport</label><textarea name="report" rows="4">${E(b.report)}</textarea><label>Photos</label><select name="t"><option>Avant</option><option>Après</option></select><input type="file" accept="image/*" id="ph"><br><button class="btn s">Enregistrer</button></form><form onsubmit="A.iss(event,'${b.id}')"><label>Signaler un problème</label><input name="t" required placeholder="Ex : fuite sous l’évier"><br><button class="btn s r">Signaler</button></form>` : ""}</div></div>`
+<div class="pan"><h3>Rapport & photos</h3><p>${E(b.report) || "<i>Pas encore de rapport.</i>"}</p><div class="ph">${b.photos.map((p) => `<img src="${E(p.d)}" title="${E(p.t)}">`).join("")}</div>${r == "admin" ? `<form onsubmit="A.rep(event,'${b.id}')"><label>Rapport</label><textarea name="report" rows="4">${E(b.report)}</textarea><label>Photos</label><select name="t"><option>Avant</option><option>Après</option></select><input type="file" accept="image/*" id="ph"><br><button class="btn s">Enregistrer</button></form><form onsubmit="A.iss(event,'${b.id}')"><label>Signaler un problème</label><input name="t" required placeholder="Ex : fuite sous l’évier"><br><button class="btn s r">Signaler</button></form>` : ""}</div></div>`
     );
   },
   homes() {
@@ -1814,7 +1814,7 @@ ${r == "owner" && b.st < 4 ? cmb("booking", b.id) : ""}${r == "admin" && b.st < 
         h.name,
         `<button class="btn s l" onclick="A.go('homes')">← Retour</button>${S.me.role == "admin" ? `<button class="btn s" onclick="A.edit('${h.id}')">Modifier</button>` : cmb("home", h.id)}`,
       ) +
-      `<div class="pan"><p>${E(h.address)}</p>${tbl(["Rubrique", "Détail"], [["Type", h.type + " · " + h.surface + " m² · " + h.rooms + " pièces · " + h.beds + " ch."], ["Équipements", E(h.equip)], ["Clés", E(h.keys)], ["Code", E(h.code)], ["Consignes", E(h.instr + " " + h.notes)], ["Urgence", E(h.emerg)], ["Zone", E(G("zones", h.zone).name)], ...(vUse(h) ? [["Visites régulières incluses ce mois", vUse(h).u + " / " + vUse(h).n]] : [])])}<div class="ph">${(h.photos || []).map((p) => `<img src="${p}">`).join("")}</div></div>`
+      `<div class="pan"><p>${E(h.address)}</p>${tbl(["Rubrique", "Détail"], [["Type", E(h.type + " · " + h.surface + " m² · " + h.rooms + " pièces · " + h.beds + " ch.")], ["Équipements", E(h.equip)], ["Clés", E(h.keys)], ["Code", E(h.code)], ["Consignes", E(h.instr + " " + h.notes)], ["Urgence", E(h.emerg)], ["Zone", E(G("zones", h.zone).name)], ...(vUse(h) ? [["Visites régulières incluses ce mois", vUse(h).u + " / " + vUse(h).n]] : [])])}<div class="ph">${(h.photos || []).map((p) => `<img src="${E(p)}">`).join("")}</div></div>`
     );
   },
   wiz() {
@@ -1854,7 +1854,7 @@ ${r == "owner" && b.st < 4 ? cmb("booking", b.id) : ""}${r == "admin" && b.st < 
         ) + inp("code", "Code d’accès / alarme", w.code),
         `<label>Instructions particulières</label><textarea name="instr" rows="3">${E(w.instr)}</textarea><label>Notes</label><textarea name="notes" rows="3">${E(w.notes)}</textarea>`,
         inp("emerg", "Contact d’urgence (nom — téléphone)", w.emerg),
-        `<label>Photos</label><input type="file" id="hp" accept="image/*" multiple><div class="ph">${(w.photos || []).map((p) => `<img src="${p}">`).join("")}</div>`,
+        `<label>Photos</label><input type="file" id="hp" accept="image/*" multiple><div class="ph">${(w.photos || []).map((p) => `<img src="${E(p)}">`).join("")}</div>`,
       ];
     return (
       H(w.id ? "Modifier le logement" : "Nouveau logement") +
@@ -4451,18 +4451,24 @@ ${inp("rate", "Taux de commission (%)", "", "number", 'required min=0 step=0.01 
     toast("Mot de passe enregistré");
   },
   async sbp(f) {
+    if (f.pw && f.pw.length < 8) return toast("Mot de passe : 8 caractères minimum");
     let [a, ...b] = f.name.trim().split(" ");
     let r = await api("/rest/v1/profiles?id=eq." + S.me.id, {
       m: "PATCH",
       b: { first_name: a, last_name: b.join(" "), phone: f.phone },
     });
-    if (f.pw) {
-      if (f.pw.length < 8) return toast("Mot de passe : 8 caractères minimum");
-      await api("/auth/v1/user", { m: "PUT", b: { password: f.pw } });
-    }
+    if (!r.ok) return toast("Erreur : " + ((r.j && r.j.message) || r.s));
     S.me.name = f.name.trim();
     S.me.phone = f.phone;
-    toast(r.ok ? "Profil enregistré" : "Erreur " + r.s);
+    if (f.pw) {
+      let q = await api("/auth/v1/user", { m: "PUT", b: { password: f.pw } });
+      if (!q.ok)
+        return toast(
+          "Profil enregistré, mais le mot de passe n’a pas été changé : " +
+            ((q.j && (q.j.msg || q.j.message)) || q.s),
+        );
+    }
+    toast("Profil enregistré");
   },
 });
 
