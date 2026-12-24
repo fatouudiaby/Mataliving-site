@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Outils locaux des agents, hors du projet.
+    ".claude/**",
   ]),
 ]);
 
