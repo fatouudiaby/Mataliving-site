@@ -8,6 +8,7 @@ import { Container, Eyebrow, SectionHeading } from "@/components/container";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { PlanPicker } from "@/components/plan-picker";
+import { StructuredData } from "@/components/structured-data";
 import { VisitReport } from "@/components/visit-report";
 import { getPlans, serviceFamilies } from "@/data/catalog";
 import { getDictionary } from "@/i18n";
@@ -27,6 +28,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
+      <StructuredData locale={lang} description={t.meta.description} />
       <Header locale={lang} t={t} />
 
       <main id="contenu">
