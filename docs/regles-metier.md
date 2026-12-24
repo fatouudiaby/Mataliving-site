@@ -1,63 +1,8 @@
-# Mata Living — prototype fonctionnel
+# Règles métier à conserver
 
-## Lancer
-Ouvrez `index.html` dans un navigateur (ou déposez le dossier sur Netlify / Vercel / OVH). Aucune installation.
-
-## Se connecter
-
-**Sur le site en ligne (mataliving.fr)** — il n'y a pas de compte de démonstration,
-et c'est voulu : les comptes sont réels, dans votre base Supabase.
-
-| Espace | Identifiant |
-|---|---|
-| Administrateur | votre email d'administratrice |
-| Client | son identifiant `ML-xxxx` (ou son email) + son mot de passe ou son code provisoire |
-
-Un client oublie son mot de passe : « Mot de passe oublié ? » sur l'écran de connexion.
-Vous voulez lui redonner la main : espace administrateur → le client → « Nouveau code ».
-
-**En local, fichier ouvert sans base** — si vous ouvrez `index.html` après avoir mis
-`url: ""` dans `SB` (en haut de `js/app.js`), l'application bascule en mode démonstration, avec des données
-fictives et deux comptes de test :
-
-| Espace | Email | Mot de passe |
-|---|---|---|
-| Propriétaire | marie@demo.fr | owner123 |
-| Administrateur | admin@mata.fr | admin123 |
-
-Ces deux comptes **n'existent que dans ce mode**. Ils ne fonctionnent pas sur
-mataliving.fr, et c'est normal.
-
-## Parcours de test
-1. Propriétaire : « Demander une prestation » → statut Demande.
-2. Admin : Réservations → Détail → Valider + attribuer à un collaborateur (simple annuaire).
-3. Admin : sur la fiche d'intervention, changer le statut, rédiger le rapport, ajouter photos avant/après, signaler un problème.
-4. Propriétaire : voir rapport/photos, notifications. Admin : créer un devis, le propriétaire l'accepte → facture + acompte.
-
-## Limites à connaître (honnêtement)
-- Les données sont stockées **dans le navigateur (localStorage)** : ce n'est pas une vraie base de données ni une authentification sécurisée. Pour la mise en ligne réelle, brancher **Supabase** (Postgres + Auth + Storage + règles RLS par rôle) ; les tables correspondent aux clés de l'objet `D`.
-- Paiements : **Stripe**. Emails : **Resend/Brevo**. SMS : **Twilio**. Rappels 48 h / 24 h : tâche planifiée (Supabase cron / Edge Function). Rien n'est envoyé ni débité sans ces clés.
-
-
-Admin → Propriétaires → « Nouveau code » : génère un nouveau code provisoire (l'ancien mot de passe est invalidé) et permet de le copier ou de l'envoyer par email.
-
-## Envoi automatique des accès par email (EmailJS)
-À la validation d'une demande (ou « Nouveau code »), le site rédige un email d'accueil (identifiant + code provisoire + lien de connexion) et l'envoie au client si EmailJS est configuré. Sinon, le texte reste affiché pour copie / messagerie.
-1. Créez un compte sur emailjs.com, ajoutez un *Email Service* (Gmail, Outlook, SMTP…) → **Service ID**.
-2. Créez un *Email Template* : destinataire `{{to_email}}`, objet `{{subject}}`, contenu `{{{message_html}}}` → **Template ID**.
-3. Account → API keys → **Public Key**.
-4. Admin → « Paiements & intégrations » : saisissez les 3 valeurs, enregistrez, puis « Envoyer un email de test ».
-Pour la production, préférez un envoi côté serveur (Resend/Brevo) afin de ne pas exposer de clés dans la page.
-
-## PDF des devis et factures
-Bouton « PDF » sur chaque devis/facture (propriétaire et admin) : un document à l'en-tête Mata Living s'affiche ; « Enregistrer en PDF / Imprimer » ouvre la fenêtre d'impression du navigateur → destination « Enregistrer au format PDF ». Les mentions légales (SIRET, TVA, IBAN) se renseignent dans Admin → Paiements & intégrations. À vérifier avec votre comptable : numérotation, TVA et mentions obligatoires.
-
-## Mode Supabase (étape 1 : comptes)
-Le site est relié à votre projet Supabase (adresse et clé publique en tête de `js/app.js`, constante `SB`). Reliés à la vraie base : formules/prestations/zones sur le site public, demande de compte, connexion (email admin ou identifiant ML-xxxx client), validation par l'admin avec identifiant + code provisoire, changement de mot de passe à la 1re connexion, notifications, liste des propriétaires, profil.
-Pas encore reliés (bandeau d'avertissement affiché, rien n'est conservé) : logements, interventions, devis, factures, clés, collaborateurs, tarifs/zones/formules éditables.
-Pour revenir au mode démo local : mettre `url:''` dans `SB`.
-
----
+Règles de l'ancienne application, à reprendre dans la nouvelle version. Les chemins de
+menus et `js/app.js` désignent l'ancienne application : son code complet reste dans
+l'historique git (`git show 3886d75:js/app.js`).
 
 ## TVA (décembre 2026)
 
@@ -89,41 +34,8 @@ Vous indiquez le montant TTC à créditer (total ou partiel) et le motif, obliga
 
 Les devis et factures actuellement en base sont ceux de nos essais, et leur numérotation
 porte des trous. Supprimez-les quand vous aurez votre SIRET : votre série repartira
-proprement à 1. Lancez aussi `supabase/etape15-numerotation.sql`, qui empêche
+proprement à 1. Lancez aussi `../supabase/etape15-numerotation.sql`, qui empêche
 définitivement les trous de numérotation.
-
-## Langues : français, anglais, espagnol
-
-Un sélecteur **FR / EN / ES** apparaît dans la barre du site public et dans la barre
-latérale de l'espace client. Le choix est retenu dans le navigateur du visiteur : il le
-retrouve à sa prochaine visite.
-
-Ce qui est traduit : tout le site public et tout l'espace client, y compris les devis,
-factures et avoirs en PDF que le client télécharge.
-
-Ce qui reste en français, volontairement :
-
-- **L'espace administrateur**, puisque vous êtes la seule à y entrer.
-- **Les pages légales** (mentions, CGV, confidentialité). Ce sont des documents de droit
-  français : une traduction devrait être relue par un juriste pour engager l'entreprise.
-  En anglais et en espagnol, un encadré prévient le visiteur et l'invite à vous demander
-  une traduction.
-- **Les emails automatiques** (codes d'accès, rappels 48 h et 24 h). Dites-le moi si
-  vous voulez les traduire aussi : ils sont dans les Edge Functions, c'est faisable.
-- **Les données que vous saisissez** : noms de logements, consignes, motifs, messages.
-  C'est normal, ce sont vos mots et ceux de vos clients.
-
-### Ajouter ou corriger une traduction
-
-Tout est dans deux tableaux dans `js/app.js` (partie TRADUCTIONS) :
-
-- `TRX` : les textes traduits en entier. La clé est le texte français **exact**, accents
-  et apostrophes typographiques compris.
-- `TRP` : les morceaux remplacés à l'intérieur d'une phrase (noms de prestations, mois,
-  « /mois »…). Ils sont essayés du plus long au plus court.
-
-Un texte français absent des deux tableaux s'affiche simplement en français : rien ne
-casse. Les montants et les dates suivent automatiquement la langue choisie.
 
 ## Offre : résidences secondaires non louées (décembre 2026)
 
