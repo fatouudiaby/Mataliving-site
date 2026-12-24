@@ -54,6 +54,10 @@
   h3 {
     @apply font-serif text-balance;
   }
+  /* Le rapport de visite attend la fin de l'ouverture pour arriver. */
+  #ouverture:not([hidden]) ~ main * {
+    animation-play-state: paused !important;
+  }
   section[id] {
     scroll-margin-top: 4.5rem;
   }

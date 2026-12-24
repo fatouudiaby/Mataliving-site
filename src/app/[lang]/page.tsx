@@ -7,6 +7,7 @@ import { ContactForm } from "@/components/contact-form";
 import { Container, Eyebrow, rows, SectionHeading, Split } from "@/components/container";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { Intro } from "@/components/intro";
 import { PlanPicker } from "@/components/plan-picker";
 import { StructuredData } from "@/components/structured-data";
 import { VisitReport } from "@/components/visit-report";
@@ -29,6 +30,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <StructuredData locale={lang} description={t.meta.description} />
+      <Intro />
       <Header locale={lang} t={t} />
 
       <main id="contenu">

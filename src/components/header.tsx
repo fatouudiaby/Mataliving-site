@@ -30,11 +30,12 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary }) {
       <Container className="flex h-18 items-center justify-between">
         <Link className="flex shrink-0 items-center gap-3 whitespace-nowrap" href={`/${locale}`}>
           <Image
-            className="h-11 w-auto max-[360px]:hidden"
+            data-logo
+            className="h-11 w-auto max-[360px]:hidden [#ouverture:not([hidden])~header_&]:opacity-0"
             src="/images/monogramme-clair.png"
             alt=""
-            width={150}
-            height={109}
+            width={370}
+            height={270}
           />
           <span>
             <span className="block pr-2 font-script text-[1.75rem] leading-none">Mata Living</span>
