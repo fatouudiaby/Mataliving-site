@@ -141,9 +141,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                     <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted">
                       {t.services.families[id].text}
                     </p>
-                    <ul className="mt-7 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                    <ul className="mt-7 divide-y divide-sage border-y border-sage text-lg">
                       {services.map((service) => (
-                        <li key={service}>{t.services.names[service]}</li>
+                        <li key={service} className="py-3">
+                          {t.services.names[service]}
+                        </li>
                       ))}
                     </ul>
                   </div>
